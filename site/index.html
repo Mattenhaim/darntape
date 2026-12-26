@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f5e9">
+<meta name="description" content="DarnTape finds the missing seconds of a voice note in overlapping backups. Play the original, mend the tape, and inspect every patch.">
+<title>DarnTape · Mend a voice note</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#" aria-label="DarnTape"><img src="logo.svg" alt="">DarnTape</a>
+  <nav>
+   <button id="about" class="link" data-en="How it works" data-zh="原理"></button>
+   <button id="language" class="link" lang="zh-CN">中文</button>
+   <button id="festive" class="pill" aria-pressed="false" title="Ugly sweater mode"><i data-icon="jumper"></i><span data-en="Sweater mode" data-zh="毛衣模式"></span><b class="switch"></b></button>
+   <button id="myFiles" class="pill evergreen"><i data-icon="folder"></i><span data-en="Use my files" data-zh="我的录音"></span></button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="intro">
+  <div>
+   <h1><span data-en="Mend the gaps." data-zh="补回缺失的声音，"></span> <em data-en="Keep the voice." data-zh="留下原来的笑声。"></em></h1>
+   <p data-en="Your personal audio archivist pieces a broken voice note back together from copies you already have." data-zh="让录音修复助手从同一条语音的不同备份里，找到缺失的片段，再把它们拼回原处。"></p>
+  </div>
+  <div class="art" aria-hidden="true"><img id="tape" src="tape.svg" alt=""><canvas id="knit" width="1040" height="540"></canvas></div>
+ </section>
+ <section class="player panel" aria-labelledby="trackname">
+  <div class="bar">
+   <div class="nameblock">
+    <div class="eyebrow"><span class="light"></span><span id="sample"></span><span class="dot">·</span><span id="format"></span></div>
+    <h2 id="trackname"></h2>
+   </div>
+   <button class="primary" id="mend" disabled></button>
+  </div>
+  <div class="transport">
+   <button id="play" class="play" aria-label="Play" disabled><i data-icon="play"></i></button>
+   <div class="roll">
+    <div id="scrub" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+      <canvas id="wave"></canvas>
+      <div id="segments"></div>
+      <div id="cursor"></div>
+    </div>
+    <div class="ticks" id="ticks"></div>
+   </div>
+  </div>
+  <div class="deck">
+   <div class="selector" id="compare"><button id="before" aria-pressed="true" data-en="Original" data-zh="原始"></button><button id="after" aria-pressed="false" disabled data-en="Mended" data-zh="修复后"></button></div>
+   <div class="counter"><strong id="time">0:00.0</strong><span>/</span><span id="total">0:20</span></div>
+   <div class="rightactions">
+    <button id="cc" class="utility" aria-pressed="false" aria-label="Captions"><i data-icon="cc"></i></button>
+    <button id="replay" class="utility" aria-label="Start over"><i data-icon="back"></i></button>
+    <button id="save" class="utility" aria-label="Save" disabled><i data-icon="save"></i><span data-en="Save" data-zh="保存"></span></button>
+   </div>
+  </div>
+  <div id="captions" hidden></div>
+  <div class="foot">
+    <div id="summary" role="status" aria-live="polite"></div>
+    <button id="proof" class="link"><i data-icon="receipt"></i><span data-en="View repair log" data-zh="查看修复记录"></span><i data-icon="chev"></i></button>
+  </div>
+ </section>
+ <section class="backups" aria-labelledby="backupsTitle">
+   <div class="backhead"><h3 id="backupsTitle" data-en="Backup tapes" data-zh="备份录音"></h3><div class="faint" id="hint"></div><button id="reset" class="link"><i data-icon="refresh"></i><span data-en="Reset demo" data-zh="重置演示"></span></button></div>
+   <div id="sources"></div>
+ </section>
+ <section id="patches" hidden>
+   <div class="backhead"><h3 data-en="Inside the seams" data-zh="逐段核对"></h3><div class="faint" data-en="Play a patch, then check its source." data-zh="试听每一段，核对原始出处。"></div></div>
+   <div id="seams"></div>
+ </section>
+ <section id="keepsake" class="panel" hidden>
+   <i data-icon="jumper"></i>
+   <div><h3 data-en="The sweater that talks" data-zh="一件会说话的毛衣"></h3><p data-en="Each lit stitch follows this recording. Save a playable card that opens offline." data-zh="每一针都跟随这条录音。保存一张断网也能播放的毛衣贺卡。"></p></div>
+   <button id="cardButton" class="pill evergreen"><i data-icon="save"></i><span data-en="Save card" data-zh="保存贺卡"></span></button>
+ </section>
+ <footer>
+   <button class="link" id="engine"><i data-icon="chip"></i><span id="mode"></span></button>
+   <span id="privacy"></span>
+ </footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="modalhead"><h2 id="sheetTitle"></h2><button id="close" class="utility" aria-label="Close"><i data-icon="x"></i></button></div>
+ <div id="detail"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Turn on JavaScript to play and mend a tape.</noscript>
+<script src="wav.js"></script>
+<script src="mender.js"></script>
+<script src="sweater.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
