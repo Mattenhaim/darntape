@@ -1,0 +1,16 @@
+node_modules/
+.env*
+**/*.dat
+.sprites/
+.sprite
+.fly/
+.vscode/
+.DS_Store
+*.log
+*.tmp
+archive/
+private/
+.cache/
+coverage/
+dist/
+!.gitignore
