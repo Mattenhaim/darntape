@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {MAX_BYTES,provider} from './providers.mjs';
+import {replySource} from './reply.mjs';
 import '../site/wav.js';
 import '../site/mender.js';
 
@@ -44,7 +45,7 @@ async function load(entry,ctx) {
     await mkdir(cacheDir,{recursive:true,mode:0o700});
     await writeFile(path,bytes,{mode:0o600});
   }
-  journal.push(trace(origin,entry.name,{bytes:bytes.length,via:source.kind}));
+  journal.push(trace(origin,entry.name,{bytes:bytes.length,via:entry.via??source.kind}));
   return {name:entry.name,size:bytes.length,hash,samples};
 }
 export async function archive({source,target,pins=null,cacheDir=null,budget=bytesLimit,reserve=[],exclude=[],ranges}) {
@@ -119,7 +120,8 @@ export async function archive({source,target,pins=null,cacheDir=null,budget=byte
   };
   return {receipt,bytes:resultBytes};
 }
-export async function demo({via='folder',folder,repo,cacheDir,exclude=[]}={}) {
-  const source=await provider({via,repo,folder:via==='folder'?tapeDir:via==='github'?'site/tapes':folder});
+export async function demo({via='folder',folder,repo,revision=process.env.DARN_REVISION,cacheDir,exclude=[]}={}) {
+  const source=via==='custom_api'?replySource(tapeDir,revision):
+    await provider({via,repo,folder:via==='folder'?tapeDir:via==='github'?'site/tapes':folder});
   return archive({source,target:demoNames[0],reserve:['old-phone.wav'],exclude,cacheDir,pins:manifest.sources});
 }

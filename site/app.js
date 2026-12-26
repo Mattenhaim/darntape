@@ -196,6 +196,7 @@
     if(!session?.isDemo)return L('Private · on this device','隐私模式 · 本机处理');
     if(webFailed)return L('Offline fallback · sample tapes','已切换为离线示例');
     const via=result?.receipt?.via??live?.source;
+    if(via==='custom_api')return 'Fly Sprite · Custom API';
     return via==='box'?'Fly Sprite · Box':via==='github'?'Fly Sprite · GitHub':via==='folder'?L('Local server · demo tapes','本地服务 · 示例录音'):L('Offline demo · runs on this device','离线演示 · 本机运行');
   }
   function verdict(g){
@@ -211,7 +212,7 @@
     if(!session)return;
     const demo=session.isDemo;
     const service=result?.receipt?.via??live?.source;
-    const connected=['box','github'].includes(service)&&!webFailed;
+    const connected=['box','github','custom_api'].includes(service)&&!webFailed;
     $('#sample').textContent=demo?(connected?runtime():L('Demo tape','示例录音')):L('Local tape','本机录音');
     $('#tour').hidden=!demo||!!embedded;
     $('#format').textContent=demo?L('Synthetic voice','合成语音'):L('Private · offline','仅限本机');
@@ -466,6 +467,14 @@
         for(const [i,v] of rows.entries())data+=row('0'+(i+4),L(v.note==='cold archive'?'Cold archive':'Working copies',v.note==='cold archive'?'归档副本':'常用副本')+' · '+L(v.mended+' mended, '+v.open+' open',v.mended+' 处修复，'+v.open+' 处待查'));
         const reads=r.journal.filter(v=>v.action==='read').length;
         const cached=r.journal.filter(v=>v.action==='cache').length;
+        if(r.via==='custom_api'){
+          const phone=r.journal.find(v=>v.via==='custom_api'&&v.note==='old-phone.wav');
+          const how=phone?(phone.action==='cache'?
+            L('The Sprite reused the checked 3.9s phone excerpt from its Custom API cache.','Sprite 复用了从 Custom API 获取且校验过的 3.9 秒旧手机片段。'):
+            L('The Sprite fetched just 3.9s of the phone recording through the Custom API connector.','Sprite 通过 Custom API 连接器读取了 3.9 秒旧手机片段。')):
+            L('The agent left the shared phone excerpt out of this comparison.','这次比对未使用旧手机分享的片段。');
+          data+='<p>'+how+'</p>';
+        }
         data+='<p class="muted">'+L('Server run','服务端任务')+' · '+esc(result.scannedAt||'')+' · '+reads+L(' reads',' 次读取')+' · '+cached+L(' cache hits',' 次缓存命中')+'</p>';
       }
       data+='<h4>'+L('Decisions','逐段判断')+'</h4>'+result.gaps.map((g,i)=>'<div class="subrow"><strong>'+time(g.start/RATE,true)+' · '+esc(g.patch?session.clips[result.ids[g.patch.source]].name:verdict(g))+'</strong><button class="link" data-evidence="'+i+'">'+L('Inspect','查看')+ico('chev')+'</button></div>').join('')+
@@ -598,6 +607,12 @@
     }).catch(()=>{});
   }
   fixture().then(data=>{master=data;if(!session)openSession(data);}).catch(e=>{
-    $('#summary').textContent=L('Unable to load the demo. Use the offline HTML or start the local server.','示例未能载入。请打开离线 HTML 或运行本地服务。');console.error(e.message);
+    $('#summary').textContent=L('The demo source is unavailable. ','示例数据暂时不可用。');
+    const link=document.createElement('a');
+    link.href='https://mattenhaim.github.io/darntape/'+(zh?'#zh':'');
+    link.rel='noreferrer';
+    link.textContent=L('Open browser replay','打开备用演示');
+    $('#summary').append(link);
+    console.error(e.message);
   });
 })();

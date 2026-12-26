@@ -6,6 +6,7 @@ import {provider} from './providers.mjs';
 const help=`DarnTape · Personal voice-note recovery
   node agent/cli.mjs --demo [--via github --repo owner/repository]
   node agent/cli.mjs --demo --via box --folder BOX_FOLDER_ID
+  node agent/cli.mjs --demo --via custom_api    (set DARN_REVISION)
   node agent/cli.mjs --via box --folder BOX_FOLDER_ID --target note.wav [--history]
   node agent/cli.mjs --via github --repo owner/repository --folder tapes --target note.wav
   node agent/cli.mjs --via folder --folder path --target note.wav
@@ -14,7 +15,7 @@ const help=`DarnTape · Personal voice-note recovery
   --exclude NAME   Leave out one backup, repeat as needed
   --reserve NAME   Only read this backup if a gap needs more evidence (private scans)
 A target must be a single WAV filename. No write to a provider. No provider token.
-Box and GitHub require a matching official connector inside a Fly Sprite.`;
+Cloud sources require the matching official connector inside a Fly Sprite.`;
 async function immutable(path,bytes) {
   try {await writeFile(path,bytes,{flag:'wx',mode:0o600});}
   catch(e) {if(e.code!=='EEXIST' || !(await readFile(path)).equals(Buffer.from(bytes))) throw e;}
@@ -25,7 +26,8 @@ async function main() {
     exclude:{type:'string',multiple:true},reserve:{type:'string',multiple:true},budget:s,help:b}});
   if (v.help||!process.argv.slice(2).length) return console.log(help);
   const via=v.via||'folder';
-  if(!['folder','github','box'].includes(via)) throw Error('Choose folder, box or github.');
+  if(!['folder','github','box','custom_api'].includes(via)) throw Error('Choose folder, box, github or custom_api.');
+  if(via==='custom_api'&&!v.demo) throw Error('The shared example requires --demo.');
   if(via==='github'&&!v.repo) throw Error('Provide --repo owner/repository.');
   if(!v.demo&&(!v.target||!v.folder)) throw Error('Provide --folder and --target.');
   if(v.history&&(via!=='box'||v.demo)) throw Error('Only available for private Box runs.');

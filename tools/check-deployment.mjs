@@ -17,7 +17,7 @@ async function get(path){
 }
 const health=await get('/api/health');
 assert.equal(health.service,'darntape');
-assert.ok(['box','github','folder'].includes(health.source));
+assert.ok(['box','github','folder','custom_api'].includes(health.source));
 const runs=[];
 const examples=[];
 for(const mask of [15,11,8,0,1,2,3,4,5,6,7,9,10,12,13,14]){
@@ -32,6 +32,11 @@ for(const mask of [15,11,8,0,1,2,3,4,5,6,7,9,10,12,13,14]){
   assert.deepEqual(r.inputs.map(x=>x.name).sort(),wanted);
   for(const input of r.inputs)assert.equal(input.sha256,meta.sources[input.name]);
   assert.equal(r.recovered,expected);
+  if(r.via==='custom_api'){
+    const replies=r.journal.filter(x=>x.via==='custom_api');
+    assert.equal(replies.length,(mask&4)?1:0);
+    if(mask&4)assert.equal(replies[0].note,'old-phone.wav');
+  }
   assert.equal(r.referenceMatch,expected===112000?true:null);
   const check=await verify(r);
   assert.equal(check.demoReferenceMatch,expected===112000);

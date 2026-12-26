@@ -10,7 +10,7 @@ const cleanPart=s=>/^[a-zA-Z0-9._-]{1,100}$/.test(s) && !['.','..'].includes(s);
 const httpError=(code)=>Object.assign(new Error('Connector request failed (HTTP '+code+').'),{status:code});
 
 export function verifyGateway(service,base) {
-  if (!['github','box'].includes(service)) throw Error('Unsupported connector.');
+  if (!['github','box','custom_api'].includes(service)) throw Error('Unsupported connector.');
   const u=new URL(base);
   const prefix='/v1/gateway/'+service+'/';
   const id=u.pathname.slice(prefix.length).replace(/\/$/,'');
@@ -18,11 +18,12 @@ export function verifyGateway(service,base) {
       !u.pathname.startsWith(prefix) || !cleanPart(id)) throw Error('Unexpected Sprites gateway address.');
   return u.origin+prefix+id;
 }
-export async function discover(service) {
-  if(!['github','box'].includes(service)) throw Error('Choose box or github.');
+export async function discover(service,query=service) {
+  if(!['github','box','custom_api'].includes(service)) throw Error('Unsupported connector.');
+  if(query!==service && !(service==='custom_api'&&query==='darntape-reply'))throw Error('Unexpected connector name.');
   let match;
   try {
-    const {stdout}=await promisify(execFile)('sprite-env',['connectors','find',service],
+    const {stdout}=await promisify(execFile)('sprite-env',['connectors','find',query],
       {timeout:10000,maxBuffer:1024*1024});
     match=JSON.parse(stdout);
   } catch { throw Error('Run inside a Sprite with sprite-env, or use the local demo.'); }

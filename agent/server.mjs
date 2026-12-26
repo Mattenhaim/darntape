@@ -4,6 +4,7 @@ import {extname,resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {demo,demoNames} from './archivist.mjs';
+import {previewReply,replyName} from './reply.mjs';
 
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const types={'.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8',
@@ -19,15 +20,16 @@ const secure={
  'Permissions-Policy':'camera=(), microphone=(), geolocation=()',
  'Content-Security-Policy':"default-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
 };
-export function application({via='folder',folder,repo,cacheDir,execute=demo}={}) {
-  if(!['box','github','folder'].includes(via)) throw Error('Unknown source.');
+export function application({via='folder',folder,repo,cacheDir,execute=demo,revision=process.env.DARN_REVISION}={}) {
+  if(!['box','github','folder','custom_api'].includes(via)) throw Error('Unknown source.');
+  const preview=via==='custom_api'?previewReply(revision,cacheDir):null;
   // Finite keyspace. Coalesce concurrent runs and bound retry volume.
   const runs=new Map(); let failedUntil=0;
   function perform(mask) {
     if(runs.has(mask)) return runs.get(mask);
     if(Date.now()<failedUntil) throw Error('Cooling down.');
     const exclude=demoNames.slice(1).filter((n,i)=>!(mask&(1<<i)));
-    const generation=execute({via,folder,repo,cacheDir,exclude})
+    const generation=execute({via,folder,repo,cacheDir,exclude,revision})
       .then(({receipt})=>({receipt,scannedAt:new Date().toISOString(),mask}))
       .catch(e=>{runs.delete(mask);failedUntil=Date.now()+30000;throw e;});
     runs.set(mask,generation);
@@ -55,6 +57,10 @@ export function application({via='folder',folder,repo,cacheDir,execute=demo}={})
     // Intentionally no directory walk, wildcard static mount or upload route.
     const file=req.url==='/'?'index.html':req.url.slice(1);
     if(!assets.has(file)) return send(404,'Not found');
+    if(preview&&file==='tapes/'+replyName) {
+      try{return send(200,await preview(),types['.wav'],'public, max-age=86400');}
+      catch{return send(503,'The shared clip is unavailable.');}
+    }
     try {
       const path=join(site,file);
       if(!(await stat(path)).isFile()) return send(404,'Missing asset');
