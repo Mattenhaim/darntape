@@ -32,6 +32,10 @@
   <div>
    <h1><span data-en="Mend the gaps." data-zh="补回缺失的声音，"></span> <em data-en="Keep the voice." data-zh="留下原来的笑声。"></em></h1>
    <p data-en="Your personal audio archivist pieces a broken voice note back together from copies you already have." data-zh="让录音修复助手从同一条语音的不同备份里，找到缺失的片段，再把它们拼回原处。"></p>
+   <div id="witness" hidden>
+    <button class="link" id="spriteLog"><i data-icon="receipt"></i><span></span><i data-icon="chev"></i></button>
+    <a id="watchNow" class="link" href="https://mattenhaim.github.io/darntape/watch/" target="_blank" rel="noopener noreferrer" data-en="40s film" data-zh="40 秒短片"></a>
+   </div>
   </div>
   <div class="art" aria-hidden="true"><img id="tape" src="tape.svg" alt=""><canvas id="knit" width="1040" height="540"></canvas></div>
  </section>
@@ -87,6 +91,7 @@
    <div id="tour">
      <a id="film" href="https://mattenhaim.github.io/darntape/watch/" target="_blank" rel="noopener noreferrer" data-en="40s film" data-zh="40 秒演示"></a>
      <a id="alternate" href="https://darntape-camim.sprites.app/" target="_blank" rel="noopener noreferrer" data-en="Try on Fly ↗" data-zh="在 Fly 体验 ↗"></a>
+     <a id="portable" hidden href="https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-offline.zip" data-en="Offline kit ↓" data-zh="离线包 ↓"></a>
      <a href="https://github.com/Mattenhaim/darntape" target="_blank" rel="noopener noreferrer">GitHub</a>
    </div>
    <span id="privacy"></span>
@@ -97,7 +102,7 @@
  <div id="detail"></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<noscript>Turn on JavaScript to play and mend a tape.</noscript>
+<noscript><p class="wrap">Turn on JavaScript to mend a tape or <a href="https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-demo.mp4">watch the 40-second film</a>.</p></noscript>
 <script src="wav.js"></script>
 <script src="mender.js"></script>
 <script src="sweater.js"></script>

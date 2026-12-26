@@ -2,7 +2,9 @@
 
 **Can you bring back Mom’s laugh without cloning her voice?**
 
-[Try on a Fly Sprite](https://darntape-camim.sprites.app/) · [Watch the 40-second film](https://mattenhaim.github.io/darntape/watch/) · [Browser replay](https://mattenhaim.github.io/darntape/) · [中文](https://mattenhaim.github.io/darntape/#zh)
+[**Try DarnTape in your browser →**](https://mattenhaim.github.io/darntape/) · [40-second film](https://mattenhaim.github.io/darntape/watch/) · [Download offline kit](https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-offline.zip) · [中文](https://mattenhaim.github.io/darntape/#zh)
+
+**For Hack-mas judges** — Open the [interactive demo](https://mattenhaim.github.io/darntape/) and click **Mend 3 gaps**. Click **Matches saved Fly run** to compare your result with the [Sprite evidence](docs/evidence/). The demo computes the repair on your device, even if the [trial Sprite](https://darntape-camim.sprites.app/) is unavailable. No login or install.
 
 Mom wore the sweater you knitted her to a Christmas party. Dad laughed so hard he spilled his coffee. Then he called from work with a request. **The last line is missing.**
 
@@ -17,7 +19,13 @@ DarnTape is a personal audio archivist for Fly.io Hack-mas 2026. It finds overla
 3. Check **Old phone** again. The last 2.1 seconds come back. Choose **Inspect** on the second repair and compare the silence, the repaired laugh and its source in `inbox.wav`.
 4. Turn on **Sweater mode**. The waveform becomes a knitted stripe. A light comes on for each supported repair. Save a playable HTML card for someone you trust.
 
-The [browser replay](https://mattenhaim.github.io/darntape/) works independently if the limited trial Sprite is asleep or out of credit. Its label tells you where the computation runs. **Use my files** always processes personal WAVs in your browser. The web service only accepts predefined demo choices.
+Click **Fly Sprite run log** before repairing, or **Matches saved Fly run** afterwards. Choose **Check all 16 combinations** to recompute every selection and check the source choices, recovered sample counts and complete WAV hashes. Two full edit lists can also be downloaded and replayed independently. **Use my files** processes your personal WAVs in the browser. The web service accepts only predefined demo choices.
+
+## If a link is unavailable
+
+The [offline kit](https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-offline.zip) includes a standalone player, the captioned film and the original application records. Unzip and open **DarnTape.html** in a current browser. The [MP4](https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-demo.mp4) also downloads separately.
+
+The [Pages app](https://mattenhaim.github.io/darntape/) includes the matcher and all five synthetic audio files in one document. When the footer says **offline ready**, a verified copy of that document is available for a return visit in the same browser. Browser storage can be cleared. Save the ZIP for a durable copy.
 
 ## What the agent decides
 
@@ -44,9 +52,10 @@ Open [localhost](http://127.0.0.1:8080/). Each CLI run prints its ID, outcome an
 ```sh
 node tools/verify.mjs archive/RUN_ID/receipt.json site/tapes archive/RUN_ID/mended.wav
 node tools/portable.mjs dist/DarnTape.html
+npm run pages
 ```
 
-Replace `RUN_ID` with the identifier printed by the CLI. The verifier reads the original copies and applies the recorded sample offsets independently of the matching engine. The portable player embeds all five test tapes, fonts and the worker. It can run disconnected.
+Replace `RUN_ID` with the identifier printed by the CLI. The verifier reads the original copies and applies the recorded sample offsets independently of the matching engine. The portable player embeds the tapes, evidence, fonts and worker. The Pages build writes to `dist/pages` and adds an offline cache scoped to the public player. The Sprite service remains a separate deployment.
 
 ## Under the hood
 

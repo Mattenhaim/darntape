@@ -1,6 +1,8 @@
 # Replaying a real Sprite run
 
-[Production player](https://darntape-camim.sprites.app/) · [Health](https://darntape-camim.sprites.app/api/health) · [Full job](https://darntape-camim.sprites.app/api/mend/15) · [Missing phone](https://darntape-camim.sprites.app/api/mend/11)
+[**Recompute in your browser**](https://mattenhaim.github.io/darntape/) · [Offline kit](https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-offline.zip) · [Trial Sprite](https://darntape-camim.sprites.app/) · [Full job](https://darntape-camim.sprites.app/api/mend/15) · [Missing phone](https://darntape-camim.sprites.app/api/mend/11)
+
+Choose **Fly Sprite run log → Check all 16 combinations**. The browser checks the five source files, replays the two saved edit lists and runs the matcher on each of the 16 possible selections. It compares the chosen sources, restored and missing sample counts, and complete SHA-256 hashes to the saved results below. This independent browser check works after the trial. Only the trial links above contact Fly.
 
 On December 26, 2026, the production Sprite was launched from a bundle with exactly four WAVs. The 3.9-second phone excerpt was left out. A **Sprites Custom API** connection supplied it from a link-shared GitHub Gist at a pinned revision. Only synthetic material was used. When the agent had two repairs but the final words were still missing, it could request that excerpt. The player can also request the same clip for audition. Its verified bytes persist on the Sprite, so future reads can show cache hits.
 
