@@ -6,6 +6,14 @@
 
 **For Hack-mas judges** — Open the [interactive demo](https://mattenhaim.github.io/darntape/) and click **Mend 3 gaps**. Click **Matches saved Fly run** to compare your result with the [Sprite evidence](docs/evidence/). The demo computes the repair on your device, even if the [trial Sprite](https://darntape-camim.sprites.app/) is unavailable. No login or install.
 
+> **More to try from this Hack-mas entry**
+>
+> [**Try the one-second reply**](https://mattenhaim.github.io/darntape/studio/?case=reply) · [17 s film](https://mattenhaim.github.io/darntape/studio/watch/) — In your browser, bridge two broken copies and bring back a 2.7-second passage.
+>
+> [**Replay the Fly Sprite + Box run**](https://mattenhaim.github.io/darntape/box/) · [28 s film](https://mattenhaim.github.io/darntape/box/watch/) — Hear how a fifth file brought the total from 4.9 to 7 seconds. Check all 16 combinations against the [saved Box evidence](https://github.com/Mattenhaim/darntape/tree/box-proof/docs/box).
+>
+> The submitted version uses Custom API. The Box run was a separate test. [Studio source](https://github.com/Mattenhaim/darntape/tree/studio) · [Offline companion](https://github.com/Mattenhaim/darntape/releases/tag/studio-2026)
+
 Mom wore the sweater you knitted her to a Christmas party. Dad laughed so hard he spilled his coffee. Then he called from work with a request. **The last line is missing.**
 
 DarnTape is a personal audio archivist for Fly.io Hack-mas 2026. It finds overlapping copies of a broken recording, checks both sides of each gap and returns an edit list you can listen to. If it runs out of evidence, it works out how little of the original you need to ask someone for. The story and voice are fictional. The repair process generates no speech.
