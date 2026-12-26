@@ -210,7 +210,10 @@
   function renderDeck() {
     if(!session)return;
     const demo=session.isDemo;
-    $('#sample').textContent=demo?L('Demo tape','示例录音'):L('Local tape','本机录音');
+    const service=result?.receipt?.via??live?.source;
+    const connected=['box','github'].includes(service)&&!webFailed;
+    $('#sample').textContent=demo?(connected?runtime():L('Demo tape','示例录音')):L('Local tape','本机录音');
+    $('#tour').hidden=!demo||!!embedded;
     $('#format').textContent=demo?L('Synthetic voice','合成语音'):L('Private · offline','仅限本机');
     $('.light').classList.toggle('ok',!!result&&!remaining());
     $('#trackname').textContent=title();
@@ -285,6 +288,11 @@
     all('[data-en]').forEach(x=>x.textContent=zh?x.dataset.zh:x.dataset.en);
     $('#language').textContent=L('中文','EN');
     $('#language').lang=zh?'en':'zh-CN';
+    const onFly=location.hostname==='darntape-camim.sprites.app';
+    const backup='https://mattenhaim.github.io/darntape/';
+    $('#film').href=backup+'watch/'+(zh?'#zh':'');
+    $('#alternate').href=(onFly?backup:'https://darntape-camim.sprites.app/')+(zh?'#zh':'');
+    if(onFly)$('#alternate').textContent=L('Local replay ↗','本机回放 ↗');
     if(session){renderSources();renderSeams();}
   }
   function cancel(){
