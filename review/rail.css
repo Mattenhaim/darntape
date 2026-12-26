@@ -1,0 +1,31 @@
+/* Namespaced so the published players do not depend on each other's CSS. */
+.dt-bar{background:#103e34;color:#fff7e3;font:600 14px/1.4 DM,system-ui,"Microsoft YaHei",sans-serif}
+.dt-bar-inner,.dt-links{width:min(1070px,91%);display:flex;align-items:center;margin-inline:auto;gap:24px}
+.dt-bar-inner{min-height:46px}
+.dt-label{margin-right:auto;font:700 12px/1.4 Consolas,monospace;letter-spacing:.09em;color:#b7e6c9}
+.dt-bar a,.dt-links a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:650;color:inherit;min-height:40px;gap:7px;white-space:nowrap}
+.dt-bar a:hover,.dt-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.dt-bar a:focus-visible{outline:2px solid #ffcd76;outline-offset:2px}
+.dt-bar .dt-film{color:#ffda94}
+.dt-film::before{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+.dt-links{color:#23574a;font-size:14px;line-height:1.4;flex-wrap:wrap;justify-content:start;gap:0 24px;padding:13px 0 22px;border-top:1px dashed #b9c2a8}
+.dt-links a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9fb49a}
+.dt-links .dt-here{font-weight:700;color:#9e3723;margin-right:auto}
+.dt-zh{display:none}
+html[lang^="zh"] .dt-zh{display:inline}
+html[lang^="zh"] .dt-en{display:none}
+@media(max-width:930px){
+ .dt-bar-inner,.dt-links{width:93%}
+ .dt-bar-inner{gap:19px}
+}
+@media(max-width:700px){
+ .dt-label{display:none}
+ .dt-bar-inner,.dt-links{width:92%;font-size:13px;gap:0 12px;justify-content:space-between}
+ .dt-bar-inner{min-height:39px}
+ .dt-links .dt-here{width:100%;margin:0 0 7px}
+ .dt-links{justify-content:start}
+}
+@media(max-width:360px){
+ .dt-bar-inner,.dt-links{font-size:12px;column-gap:7px}
+ .dt-bar a{gap:4px}
+}

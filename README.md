@@ -1,4 +1,18 @@
-# DarnTape · One last line
+# DarnTape Studio · The one-second reply
+
+**How little of a family voicemail would you have to ask someone to send again?**
+
+[**Try the one-second reply →**](https://mattenhaim.github.io/darntape/studio/?case=reply) · [Watch 17 seconds](https://mattenhaim.github.io/darntape/studio/watch/) · [Replay the Box run](https://mattenhaim.github.io/darntape/box/) · [Offline kit](https://github.com/Mattenhaim/darntape/releases/download/studio-2026/DarnTape-Companion.zip)
+
+Two copies stop 0.4 seconds apart. Choose **Try a 1-second reply** to hear how 0.3 seconds at each end can confirm a join and bring back a 2.7-second passage. Then choose **Add a conflict**. If two plausible copies disagree, the agent leaves the gap for you to review.
+
+This is an optional companion to [the same Hack-mas entry](https://github.com/Mattenhaim/darntape). Studio runs in your browser. The reply comes from a synthetic reference recording. The separate Box test below ran on a Fly Sprite with the original matcher. The submitted version uses Custom API.
+
+[Try more cases](00-STUDIO.md) · [Inspect the tests](docs/studio/) · [Build the public pages](review/) · [中文演示](https://mattenhaim.github.io/darntape/studio/?case=reply#zh)
+
+## One last line from Box
+
+[**Hear what the fifth file added →**](https://mattenhaim.github.io/darntape/box/) · [Watch 28 seconds](https://mattenhaim.github.io/darntape/box/watch/) · [Examine the saved run](docs/box/snapshot.json)
 
 **A personal audio archivist on Fly Sprites, tested with the official Box connector.**
 

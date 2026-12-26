@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf5e9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; worker-src blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>DarnTape · Find Mom’s laugh</title>
+<link rel="icon" href="%%LOGO%%">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header class="wrap">
+  <button class="brand" id="home"><img src="%%LOGO%%" width="42" height="42" alt="">DarnTape</button>
+  <nav aria-label="Workspace" id="nav">
+    <button id="split" aria-pressed="true" data-key="split">Split repair</button>
+    <button id="box" aria-pressed="false" data-key="box">Box replay</button>
+    <button id="files" aria-pressed="false" data-key="mine">My audio</button>
+  </nav>
+  <button id="lang">中文</button>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="heading">
+    <div class="pitch">
+      <div class="smallcaps" id="eyebrow"></div>
+      <h1 id="heading"><span id="lead"></span> <em id="accent"></em></h1>
+      <p id="intro"></p>
+      <div class="actions">
+        <button class="primary" id="solve" disabled><i data-icon="needle"></i><span id="action"></span></button>
+        <button class="link" id="shuffle" disabled><i data-icon="shuffle"></i><span id="shuffleText"></span></button>
+      </div>
+    </div>
+    <div class="illustration">
+      <img src="%%TAPE%%" width="530" height="265" id="tape" alt="">
+      <canvas id="sweater" width="1040" height="540" hidden aria-hidden="true"></canvas>
+      <button id="knit" class="link" aria-pressed="false"><i data-icon="knit"></i><span data-key="knit">Sweater mode</span></button>
+    </div>
+  </section>
+  <div id="error" role="alert" hidden></div>
+  <section class="deck" aria-labelledby="trackTitle">
+    <div class="topline">
+      <h2 id="trackTitle"></h2>
+      <div class="chipset" id="versions">
+        <button id="before" aria-pressed="true" data-key="before">Broken</button>
+        <button id="after" aria-pressed="false" disabled data-key="after">Mended</button>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="play" disabled aria-label="Play"><i data-icon="play"></i></button>
+      <div class="line">
+        <div class="signal">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div id="cursor"></div>
+          <input type="range" id="seek" disabled aria-label="Seek" min="0" max="20" step=".001" value="0">
+        </div>
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="playing">
+      <span id="time"></span>
+      <span id="caption"></span>
+      <button class="bare" id="save" disabled><i data-icon="save"></i><span data-key="save">Save</span></button>
+    </div>
+    <div class="verdict" id="verdict">
+      <i id="stateIcon"></i><div id="result" role="status" aria-live="polite"></div>
+      <button id="see" class="bare"><span id="proof">How it works</span><i data-icon="arrow"></i></button>
+    </div>
+  </section>
+  <section class="evidence" aria-labelledby="sourceTitle">
+    <div class="shelf">
+      <h2 id="sourceTitle"></h2>
+      <div class="chipset light" id="cases">
+        <button id="both" aria-pressed="true" data-key="both">Both clips</button>
+        <button id="short" aria-pressed="false" data-key="short">Remove B</button>
+        <button id="bridge" aria-pressed="false" data-key="bridge">Shorten both</button>
+        <button id="conflict" aria-pressed="false" data-key="conflict">Add a conflict</button>
+      </div>
+      <button class="outline" id="add" hidden><i data-icon="plus"></i><span data-key="add">Add backup</span></button>
+    </div>
+    <div class="paper">
+      <div id="lanes"></div>
+      <div class="lesson">
+        <div>
+          <h3 id="hint"></h3>
+          <p id="explain"></p>
+        </div>
+        <button class="outline" id="tryAction" hidden></button>
+      </div>
+      <div id="boxCheck" hidden role="status"></div>
+    </div>
+  </section>
+  <section id="choice" hidden aria-label="New excerpt">
+    <label for="placement" data-key="placement">Move the gap</label>
+    <input id="placement" type="range" min="0" max="100" step="1" value="50">
+    <output for="placement" id="placementAt"></output>
+  </section>
+  <div class="extra">
+    <button class="link" id="try"><i data-icon="folder"></i><span data-key="test">Try your own recording</span></button>
+    <button class="link" id="about"><i data-icon="info"></i><span data-key="details">Method & limits</span></button>
+    <button class="link" id="restore"><i data-icon="reset"></i><span data-key="reset">Reset</span></button>
+  </div>
+</main>
+<footer class="wrap">
+  <span id="local"></span><span id="sourceNote"></span>
+</footer>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="modalTop"><h2 id="title"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="inside"></div>
+</dialog>
+<noscript>JavaScript is required for local audio recovery.</noscript>
+<script>/*ENGINE*/</script>
+<script>/*PACK*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

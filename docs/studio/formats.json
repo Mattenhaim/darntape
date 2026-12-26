@@ -1,0 +1,126 @@
+{
+  "method": "One synthetic PCM source. Same 2.7 s mute. Independent backup transformations. Full is a complete copy, split is two excerpts. FFmpeg MP3 decode can differ from browser results. An approximate direct match is not sample-identical.",
+  "ffmpeg": "9.1-full_build-www.gyan.dev",
+  "rows": [
+    {
+      "mode": "PCM16",
+      "kind": "full",
+      "outcome": "exact",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 0,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "PCM16",
+      "kind": "split",
+      "outcome": "exact",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 0,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "half-volume",
+      "kind": "full",
+      "outcome": "approximate",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 19802,
+      "markedLength": 43200,
+      "snrDb": 68.82
+    },
+    {
+      "mode": "half-volume",
+      "kind": "split",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": 68.82,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "44100",
+      "kind": "full",
+      "outcome": "approximate",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 23876,
+      "markedLength": 43200,
+      "snrDb": 40.49
+    },
+    {
+      "mode": "44100",
+      "kind": "split",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": 40.49,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "48000",
+      "kind": "full",
+      "outcome": "approximate",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 23703,
+      "markedLength": 43200,
+      "snrDb": 40.48
+    },
+    {
+      "mode": "48000",
+      "kind": "split",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": 40.48,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "MP3-64k",
+      "kind": "full",
+      "outcome": "approximate",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 34844,
+      "markedLength": 43200,
+      "snrDb": 33.26
+    },
+    {
+      "mode": "MP3-64k",
+      "kind": "split",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": 33.84,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "reversed",
+      "kind": "full",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    },
+    {
+      "mode": "reversed",
+      "kind": "split",
+      "outcome": "abstain",
+      "changedOutside": 0,
+      "previewSnr": null,
+      "mismatchSamples": 42691,
+      "markedLength": 43200,
+      "snrDb": null
+    }
+  ]
+}

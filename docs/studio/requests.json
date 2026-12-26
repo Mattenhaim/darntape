@@ -1,0 +1,1970 @@
+{
+  "method": "Separate marked, lossless, non-overlapping excerpts. The owner of a same-timeline full recording provides only the requested middle. Timing coverage excludes cases with no eligible short request. One unsupported middle cannot be authenticated by matching boundaries.",
+  "rate": 16000,
+  "seeds": [
+    910324,
+    206849379,
+    69127032,
+    7744010,
+    50237218,
+    16412098,
+    307279127,
+    93280237
+  ],
+  "tally": {
+    "messages": 16,
+    "tests": 128,
+    "beforeChanged": 0,
+    "askedForMiddle": 108,
+    "bothEdgesRequested": 20,
+    "noRequest": 0,
+    "identicalAfterMiddle": 108,
+    "partialAfterMiddle": 83,
+    "unresolvedAfterMiddle": 0,
+    "wrongEdits": 0,
+    "outsideEdits": 0,
+    "controlCases": 324,
+    "controlChanges": 0,
+    "fullRequestSamples": 5214400,
+    "shortRequestSamples": 1680000
+  },
+  "rows": [
+    {
+      "clip": 0,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 17600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 23334
+    },
+    {
+      "clip": 0,
+      "seed": 206849379,
+      "start": 86205,
+      "end": 114452,
+      "request": {
+        "start": 92800,
+        "end": 107200,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 0,
+      "seed": 69127032,
+      "outcome": "both"
+    },
+    {
+      "clip": 0,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4050,
+      "recovered": 30480
+    },
+    {
+      "clip": 0,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13362,
+      "recovered": 30576
+    },
+    {
+      "clip": 0,
+      "seed": 16412098,
+      "start": 36482,
+      "end": 80220,
+      "request": {
+        "start": 51200,
+        "end": 76800,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13362,
+      "recovered": 30376
+    },
+    {
+      "clip": 0,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 17600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 22605
+    },
+    {
+      "clip": 0,
+      "seed": 93280237,
+      "start": 86862,
+      "end": 115200,
+      "request": {
+        "start": 94400,
+        "end": 107200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 1,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 1,
+      "seed": 206849379,
+      "start": 64073,
+      "end": 92320,
+      "request": {
+        "start": 72000,
+        "end": 84800,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 1,
+      "seed": 69127032,
+      "start": 29600,
+      "end": 67915,
+      "request": {
+        "start": 41600,
+        "end": 56000,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10000,
+      "recovered": 28315
+    },
+    {
+      "clip": 1,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10000,
+      "recovered": 24530
+    },
+    {
+      "clip": 1,
+      "seed": 50237218,
+      "start": 28853,
+      "end": 72791,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10747,
+      "recovered": 33191
+    },
+    {
+      "clip": 1,
+      "seed": 16412098,
+      "start": 28927,
+      "end": 72665,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10673,
+      "recovered": 33065
+    },
+    {
+      "clip": 1,
+      "seed": 307279127,
+      "outcome": "both"
+    },
+    {
+      "clip": 1,
+      "seed": 93280237,
+      "start": 63982,
+      "end": 92320,
+      "request": {
+        "start": 72000,
+        "end": 84800,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 2,
+      "seed": 910324,
+      "start": 26353,
+      "end": 49687,
+      "request": {
+        "start": 32000,
+        "end": 44800,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 20800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 20374
+    },
+    {
+      "clip": 2,
+      "seed": 206849379,
+      "start": 41778,
+      "end": 70025,
+      "request": {
+        "start": 49600,
+        "end": 62400,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 2,
+      "seed": 69127032,
+      "start": 20992,
+      "end": 58816,
+      "request": {
+        "start": 32000,
+        "end": 48000,
+        "side": "middle",
+        "gap": 5674,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 34864
+    },
+    {
+      "clip": 2,
+      "seed": 7744010,
+      "start": 22211,
+      "end": 56741,
+      "request": {
+        "start": 32000,
+        "end": 46400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 31570
+    },
+    {
+      "clip": 2,
+      "seed": 50237218,
+      "start": 20992,
+      "end": 58816,
+      "request": {
+        "start": 32000,
+        "end": 48000,
+        "side": "middle",
+        "gap": 5674,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 34864
+    },
+    {
+      "clip": 2,
+      "seed": 16412098,
+      "start": 20992,
+      "end": 58816,
+      "request": {
+        "start": 32000,
+        "end": 48000,
+        "side": "middle",
+        "gap": 5674,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 34864
+    },
+    {
+      "clip": 2,
+      "seed": 307279127,
+      "start": 26623,
+      "end": 49228,
+      "request": {
+        "start": 32000,
+        "end": 44800,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 19200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 2960,
+      "recovered": 19645
+    },
+    {
+      "clip": 2,
+      "seed": 93280237,
+      "start": 41720,
+      "end": 70058,
+      "request": {
+        "start": 49600,
+        "end": 62400,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 3,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5200,
+      "recovered": 18134
+    },
+    {
+      "clip": 3,
+      "seed": 206849379,
+      "start": 102002,
+      "end": 130249,
+      "request": {
+        "start": 108800,
+        "end": 123200,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 20800
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 3,
+      "seed": 69127032,
+      "start": 47693,
+      "end": 86008,
+      "request": {
+        "start": 59200,
+        "end": 73600,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 36800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 12092,
+      "recovered": 26223
+    },
+    {
+      "clip": 3,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 33600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5200,
+      "recovered": 29330
+    },
+    {
+      "clip": 3,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 56000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5200,
+      "recovered": 38738
+    },
+    {
+      "clip": 3,
+      "seed": 16412098,
+      "start": 45670,
+      "end": 89408,
+      "request": {
+        "start": 59200,
+        "end": 75200,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 36800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 15046,
+      "recovered": 28692
+    },
+    {
+      "clip": 3,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5200,
+      "recovered": 17405
+    },
+    {
+      "clip": 3,
+      "seed": 93280237,
+      "start": 109662,
+      "end": 138000,
+      "request": {
+        "start": 116800,
+        "end": 131200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 4,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 4,
+      "seed": 206849379,
+      "start": 104559,
+      "end": 132806,
+      "request": {
+        "start": 112000,
+        "end": 124800,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4855,
+      "recovered": 23392
+    },
+    {
+      "clip": 4,
+      "seed": 69127032,
+      "start": 49164,
+      "end": 87479,
+      "request": {
+        "start": 60800,
+        "end": 75200,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 60800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 6819,
+      "recovered": 31496
+    },
+    {
+      "clip": 4,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 33600,
+        "end": 56000,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 19200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13144,
+      "recovered": 21386
+    },
+    {
+      "clip": 4,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 33600,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13144,
+      "recovered": 30794
+    },
+    {
+      "clip": 4,
+      "seed": 16412098,
+      "start": 47157,
+      "end": 90895,
+      "request": {
+        "start": 60800,
+        "end": 76800,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 64000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 12242,
+      "recovered": 31496
+    },
+    {
+      "clip": 4,
+      "seed": 307279127,
+      "outcome": "both"
+    },
+    {
+      "clip": 4,
+      "seed": 93280237,
+      "start": 113352,
+      "end": 141690,
+      "request": {
+        "start": 120000,
+        "end": 134400,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4855,
+      "recovered": 23483
+    },
+    {
+      "clip": 5,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 5,
+      "seed": 206849379,
+      "start": 62313,
+      "end": 90560,
+      "request": {
+        "start": 68800,
+        "end": 83200,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4320,
+      "recovered": 23927
+    },
+    {
+      "clip": 5,
+      "seed": 69127032,
+      "start": 29600,
+      "end": 67915,
+      "request": {
+        "start": 41600,
+        "end": 56000,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 36800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11920,
+      "recovered": 26395
+    },
+    {
+      "clip": 5,
+      "seed": 7744010,
+      "outcome": "both"
+    },
+    {
+      "clip": 5,
+      "seed": 50237218,
+      "start": 28202,
+      "end": 72140,
+      "request": {
+        "start": 41600,
+        "end": 57600,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 44800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11920,
+      "recovered": 32018
+    },
+    {
+      "clip": 5,
+      "seed": 16412098,
+      "start": 28276,
+      "end": 72014,
+      "request": {
+        "start": 41600,
+        "end": 57600,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 48000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11920,
+      "recovered": 31818
+    },
+    {
+      "clip": 5,
+      "seed": 307279127,
+      "outcome": "both"
+    },
+    {
+      "clip": 5,
+      "seed": 93280237,
+      "start": 62222,
+      "end": 90560,
+      "request": {
+        "start": 68800,
+        "end": 83200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4320,
+      "recovered": 24018
+    },
+    {
+      "clip": 6,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 44800
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 23334
+    },
+    {
+      "clip": 6,
+      "seed": 206849379,
+      "start": 59289,
+      "end": 87536,
+      "request": {
+        "start": 67200,
+        "end": 80000,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 33600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 9931,
+      "recovered": 18316
+    },
+    {
+      "clip": 6,
+      "seed": 69127032,
+      "start": 29163,
+      "end": 67478,
+      "request": {
+        "start": 41600,
+        "end": 56000,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 8793,
+      "recovered": 29522
+    },
+    {
+      "clip": 6,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5445,
+      "recovered": 29085
+    },
+    {
+      "clip": 6,
+      "seed": 50237218,
+      "start": 27083,
+      "end": 71021,
+      "request": {
+        "start": 41600,
+        "end": 57600,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 14032,
+      "recovered": 29906
+    },
+    {
+      "clip": 6,
+      "seed": 16412098,
+      "start": 27157,
+      "end": 70895,
+      "request": {
+        "start": 41600,
+        "end": 57600,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13958,
+      "recovered": 29780
+    },
+    {
+      "clip": 6,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 22605
+    },
+    {
+      "clip": 6,
+      "seed": 93280237,
+      "start": 59198,
+      "end": 87536,
+      "request": {
+        "start": 67200,
+        "end": 80000,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 33600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10022,
+      "recovered": 18316
+    },
+    {
+      "clip": 7,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 7,
+      "seed": 206849379,
+      "start": 89630,
+      "end": 117877,
+      "request": {
+        "start": 91200,
+        "end": 110400,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 19200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5364,
+      "recovered": 22883
+    },
+    {
+      "clip": 7,
+      "seed": 69127032,
+      "start": 40570,
+      "end": 78885,
+      "request": {
+        "start": 41600,
+        "end": 67200,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 14065,
+      "recovered": 24250
+    },
+    {
+      "clip": 7,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 62400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 14065,
+      "recovered": 20465
+    },
+    {
+      "clip": 7,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 41600,
+        "end": 62400,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 14065,
+      "recovered": 29873
+    },
+    {
+      "clip": 7,
+      "seed": 16412098,
+      "start": 38474,
+      "end": 82212,
+      "request": {
+        "start": 41600,
+        "end": 68800,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 14065,
+      "recovered": 29673
+    },
+    {
+      "clip": 7,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7022,
+      "recovered": 15583
+    },
+    {
+      "clip": 7,
+      "seed": 93280237,
+      "start": 91806,
+      "end": 120144,
+      "request": {
+        "start": 99200,
+        "end": 112000,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 5364,
+      "recovered": 22974
+    },
+    {
+      "clip": 8,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 8,
+      "seed": 206849379,
+      "start": 108494,
+      "end": 136741,
+      "request": {
+        "start": 115200,
+        "end": 129600,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4808,
+      "recovered": 23439
+    },
+    {
+      "clip": 8,
+      "seed": 69127032,
+      "start": 51430,
+      "end": 89745,
+      "request": {
+        "start": 62400,
+        "end": 83200,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 43200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7678,
+      "recovered": 30637
+    },
+    {
+      "clip": 8,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 36800,
+        "end": 57600,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13672,
+      "recovered": 20858
+    },
+    {
+      "clip": 8,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 36800,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 48000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13672,
+      "recovered": 30266
+    },
+    {
+      "clip": 8,
+      "seed": 16412098,
+      "start": 49445,
+      "end": 93183,
+      "request": {
+        "start": 64000,
+        "end": 83200,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 44800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 9663,
+      "recovered": 34075
+    },
+    {
+      "clip": 8,
+      "seed": 307279127,
+      "outcome": "both"
+    },
+    {
+      "clip": 8,
+      "seed": 93280237,
+      "start": 119031,
+      "end": 147369,
+      "request": {
+        "start": 126400,
+        "end": 139200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4808,
+      "recovered": 23530
+    },
+    {
+      "clip": 9,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 3840,
+      "recovered": 19494
+    },
+    {
+      "clip": 9,
+      "seed": 206849379,
+      "start": 108321,
+      "end": 136568,
+      "request": {
+        "start": 115200,
+        "end": 134400,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 20800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4562,
+      "recovered": 23685
+    },
+    {
+      "clip": 9,
+      "seed": 69127032,
+      "outcome": "both"
+    },
+    {
+      "clip": 9,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 13570,
+      "recovered": 20960
+    },
+    {
+      "clip": 9,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 68800,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 16000,
+      "recovered": 27938
+    },
+    {
+      "clip": 9,
+      "seed": 16412098,
+      "start": 49345,
+      "end": 93083,
+      "request": {
+        "start": 51200,
+        "end": 78400,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 16800,
+      "recovered": 26938
+    },
+    {
+      "clip": 9,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 3840,
+      "recovered": 18765
+    },
+    {
+      "clip": 9,
+      "seed": 93280237,
+      "start": 118782,
+      "end": 147120,
+      "request": {
+        "start": 123200,
+        "end": 139200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4562,
+      "recovered": 23776
+    },
+    {
+      "clip": 10,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 33600,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4399,
+      "recovered": 18935
+    },
+    {
+      "clip": 10,
+      "seed": 206849379,
+      "outcome": "both"
+    },
+    {
+      "clip": 10,
+      "seed": 69127032,
+      "start": 42452,
+      "end": 80767,
+      "request": {
+        "start": 54400,
+        "end": 68800,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 38315
+    },
+    {
+      "clip": 10,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4399,
+      "recovered": 30131
+    },
+    {
+      "clip": 10,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4399,
+      "recovered": 39539
+    },
+    {
+      "clip": 10,
+      "seed": 16412098,
+      "start": 40375,
+      "end": 84113,
+      "request": {
+        "start": 54400,
+        "end": 70400,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 43738
+    },
+    {
+      "clip": 10,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 33600,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4399,
+      "recovered": 18206
+    },
+    {
+      "clip": 10,
+      "seed": 93280237,
+      "outcome": "both"
+    },
+    {
+      "clip": 11,
+      "seed": 910324,
+      "start": 30050,
+      "end": 53384,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 36800
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 23334
+    },
+    {
+      "clip": 11,
+      "seed": 206849379,
+      "start": 120305,
+      "end": 148552,
+      "request": {
+        "start": 128000,
+        "end": 140800,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 3987,
+      "recovered": 24260
+    },
+    {
+      "clip": 11,
+      "seed": 69127032,
+      "start": 58229,
+      "end": 96544,
+      "request": {
+        "start": 70400,
+        "end": 84800,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 43200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7899,
+      "recovered": 30416
+    },
+    {
+      "clip": 11,
+      "seed": 7744010,
+      "outcome": "both"
+    },
+    {
+      "clip": 11,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 68800,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 32000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 15138,
+      "recovered": 28800
+    },
+    {
+      "clip": 11,
+      "seed": 16412098,
+      "start": 56315,
+      "end": 100053,
+      "request": {
+        "start": 70400,
+        "end": 86400,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 43200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 9813,
+      "recovered": 33925
+    },
+    {
+      "clip": 11,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 44800
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 22605
+    },
+    {
+      "clip": 11,
+      "seed": 93280237,
+      "start": 136078,
+      "end": 164416,
+      "request": {
+        "start": 144000,
+        "end": 156800,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 12,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7446,
+      "recovered": 15888
+    },
+    {
+      "clip": 12,
+      "seed": 206849379,
+      "start": 100229,
+      "end": 128476,
+      "request": {
+        "start": 107200,
+        "end": 121600,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 19200
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 12,
+      "seed": 69127032,
+      "start": 46671,
+      "end": 84986,
+      "request": {
+        "start": 57600,
+        "end": 73600,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 48000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 38315
+    },
+    {
+      "clip": 12,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 38400
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7446,
+      "recovered": 27084
+    },
+    {
+      "clip": 12,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 43200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7446,
+      "recovered": 36492
+    },
+    {
+      "clip": 12,
+      "seed": 16412098,
+      "start": 44638,
+      "end": 88376,
+      "request": {
+        "start": 59200,
+        "end": 75200,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 48000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4457,
+      "recovered": 39281
+    },
+    {
+      "clip": 12,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 7446,
+      "recovered": 15159
+    },
+    {
+      "clip": 12,
+      "seed": 93280237,
+      "start": 107102,
+      "end": 135440,
+      "request": {
+        "start": 115200,
+        "end": 128000,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 25600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    },
+    {
+      "clip": 13,
+      "seed": 910324,
+      "start": 29600,
+      "end": 52934,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 23334
+    },
+    {
+      "clip": 13,
+      "seed": 206849379,
+      "start": 71353,
+      "end": 99600,
+      "request": {
+        "start": 78400,
+        "end": 92800,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 33600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4007,
+      "recovered": 24240
+    },
+    {
+      "clip": 13,
+      "seed": 69127032,
+      "start": 32376,
+      "end": 70691,
+      "request": {
+        "start": 44800,
+        "end": 59200,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 35200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 8139,
+      "recovered": 30176
+    },
+    {
+      "clip": 13,
+      "seed": 7744010,
+      "start": 29600,
+      "end": 64130,
+      "request": {
+        "start": 40000,
+        "end": 54400,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 49600
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 34530
+    },
+    {
+      "clip": 13,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 43200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10986,
+      "recovered": 32952
+    },
+    {
+      "clip": 13,
+      "seed": 16412098,
+      "start": 30196,
+      "end": 73934,
+      "request": {
+        "start": 44800,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 44800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11382,
+      "recovered": 32356
+    },
+    {
+      "clip": 13,
+      "seed": 307279127,
+      "start": 29600,
+      "end": 52205,
+      "request": {
+        "start": 35200,
+        "end": 48000,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 24000
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 22605
+    },
+    {
+      "clip": 13,
+      "seed": 93280237,
+      "start": 71262,
+      "end": 99600,
+      "request": {
+        "start": 78400,
+        "end": 92800,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 33600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 4098,
+      "recovered": 24240
+    },
+    {
+      "clip": 14,
+      "seed": 910324,
+      "start": 28721,
+      "end": 52055,
+      "request": {
+        "start": 33600,
+        "end": 46400,
+        "side": "middle",
+        "gap": 3502,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 3981,
+      "recovered": 19353
+    },
+    {
+      "clip": 14,
+      "seed": 206849379,
+      "outcome": "both"
+    },
+    {
+      "clip": 14,
+      "seed": 69127032,
+      "start": 23178,
+      "end": 61493,
+      "request": {
+        "start": 35200,
+        "end": 49600,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 32000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11370,
+      "recovered": 26945
+    },
+    {
+      "clip": 14,
+      "seed": 7744010,
+      "start": 24579,
+      "end": 59109,
+      "request": {
+        "start": 35200,
+        "end": 49600,
+        "side": "middle",
+        "gap": 5180,
+        "saved": 28800
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11035,
+      "recovered": 23495
+    },
+    {
+      "clip": 14,
+      "seed": 50237218,
+      "start": 22413,
+      "end": 62797,
+      "request": {
+        "start": 35200,
+        "end": 49600,
+        "side": "middle",
+        "gap": 6058,
+        "saved": 32000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11370,
+      "recovered": 29014
+    },
+    {
+      "clip": 14,
+      "seed": 16412098,
+      "start": 22413,
+      "end": 62797,
+      "request": {
+        "start": 35200,
+        "end": 49600,
+        "side": "middle",
+        "gap": 6058,
+        "saved": 32000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 11370,
+      "recovered": 29014
+    },
+    {
+      "clip": 14,
+      "seed": 307279127,
+      "start": 28991,
+      "end": 51596,
+      "request": {
+        "start": 33600,
+        "end": 46400,
+        "side": "middle",
+        "gap": 3391,
+        "saved": 27200
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 3522,
+      "recovered": 19083
+    },
+    {
+      "clip": 14,
+      "seed": 93280237,
+      "outcome": "both"
+    },
+    {
+      "clip": 15,
+      "seed": 910324,
+      "outcome": "both"
+    },
+    {
+      "clip": 15,
+      "seed": 206849379,
+      "start": 85872,
+      "end": 114119,
+      "request": {
+        "start": 92800,
+        "end": 107200,
+        "side": "middle",
+        "gap": 4239,
+        "saved": 19200
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28247
+    },
+    {
+      "clip": 15,
+      "seed": 69127032,
+      "start": 38407,
+      "end": 76722,
+      "request": {
+        "start": 49600,
+        "end": 65600,
+        "side": "middle",
+        "gap": 5749,
+        "saved": 41600
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 8153,
+      "recovered": 30162
+    },
+    {
+      "clip": 15,
+      "seed": 7744010,
+      "outcome": "both"
+    },
+    {
+      "clip": 15,
+      "seed": 50237218,
+      "start": 29600,
+      "end": 73538,
+      "request": {
+        "start": 43200,
+        "end": 59200,
+        "side": "middle",
+        "gap": 6592,
+        "saved": 40000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 16080,
+      "recovered": 27858
+    },
+    {
+      "clip": 15,
+      "seed": 16412098,
+      "start": 36288,
+      "end": 80026,
+      "request": {
+        "start": 49600,
+        "end": 65600,
+        "side": "middle",
+        "gap": 6562,
+        "saved": 48000
+      },
+      "exact": true,
+      "outcome": "partial",
+      "kept": 10272,
+      "recovered": 33466
+    },
+    {
+      "clip": 15,
+      "seed": 307279127,
+      "outcome": "both"
+    },
+    {
+      "clip": 15,
+      "seed": 93280237,
+      "start": 86382,
+      "end": 114720,
+      "request": {
+        "start": 94400,
+        "end": 107200,
+        "side": "middle",
+        "gap": 4252,
+        "saved": 22400
+      },
+      "exact": true,
+      "outcome": "complete",
+      "kept": 0,
+      "recovered": 28338
+    }
+  ],
+  "engineSHA256": "7728a6674ea7035e88f7df7a4d05b93e9809c114db08a0ad3c4369a15874991d"
+}
