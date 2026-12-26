@@ -171,5 +171,14 @@
     if(at<length) spans.push({start:at,end:length,track:0});
     return spans;
   }
-  root.Darn=Object.freeze({inspect,plan,probe,decide,render,run,timeline,WINDOW,THRESHOLD,MAX_BACKUPS,MAX_GAPS});
+  // A person can send just this piece of the SAME take. Include both anchors
+  // and round outwards to a tenth of a second. No audio leaves the device.
+  function requestWindow(g,length) {
+    if(g.patch||g.left===undefined||g.right===undefined||g.reason!=='missing')return null;
+    const step=RATE/10;
+    const start=Math.max(0,Math.floor(g.left/step)*step);
+    const end=Math.min(length,Math.ceil((g.right+WINDOW)/step)*step);
+    return {start,end};
+  }
+  root.Darn=Object.freeze({inspect,plan,probe,decide,render,run,timeline,requestWindow,WINDOW,THRESHOLD,MAX_BACKUPS,MAX_GAPS});
 })(globalThis);
