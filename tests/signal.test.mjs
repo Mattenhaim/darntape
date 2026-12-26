@@ -41,6 +41,18 @@ test('a gain change and a non-frame-aligned crop are accepted',()=>{
   assert.ok(p.score>.999);
   assert.equal(r.recovered,2.2*RATE);
 });
+test('a short request for the same take includes both anchors and can close just that gap',()=>{
+  const clean=Darn.run(mom,[lap,msg,phone]).output;
+  for(let i=0;i<3;i++){
+    const clips=[lap,msg,phone].filter((_,j)=>j!==i);
+    const state=Darn.run(mom,clips);
+    const {start,end}=Darn.requestWindow(state.gaps[i],mom.length);
+    assert.ok(start<=state.gaps[i].left&&end>=state.gaps[i].right+Darn.WINDOW);
+    assert.ok(end-start<5*RATE);
+    assert.deepEqual(Darn.run(mom,[...clips,clean.slice(start,end)]).output,clean);
+    assert.equal(Darn.requestWindow(state.gaps[(i+1)%3],mom.length),null);
+  }
+});
 test('two matching sides with contradictory inserts produce a conflict',()=>{
   const alternative=lap.slice();
   alternative.reverse(); const wrong=lap.slice();

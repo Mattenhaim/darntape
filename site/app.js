@@ -427,8 +427,27 @@
         '<p class="muted">'+L('Positions refer to decoded mono audio at 16,000 samples per second. Both correlations must reach 0.93.','位置对应每秒 16,000 个采样点的单声道解码音频。两端相关度都需达到 0.93。')+'</p>';
     }
     html+='<h4>'+L('Copies checked','已核对的副本')+'</h4>'+g.tests.map(t=>row(esc(session.clips[result.ids[t.source]].name),L(...reasons[t.reason]))).join('');
-    if(!p)html+='<p>'+L('The original range is unchanged. Add another copy of this take and check again.','该段未改动。可加入同一次录音的其他备份后重新核对。')+'</p>';
+    const wanted=Darn.requestWindow(g,session.primary.samples.length);
+    let request;
+    if(wanted){
+      const start=(wanted.start/RATE).toFixed(1),end=(Math.ceil(wanted.end*10/RATE)/10).toFixed(1);
+      request=L('Do you still have the same voice note? I’m missing '+sec(g.end-g.start)+'. A WAV cut from '+start+'s to '+end+'s on the original timeline would include enough sound on both sides to check the match.',
+        '你还留着同一条语音吗？我这里缺了 '+sec(g.end-g.start)+'。如果方便，请按原语音的时间轴，从第 '+start+' 秒到第 '+end+' 秒剪一份 WAV 给我，前后都留有一段声音就能核对。');
+      html+='<h4>'+L('Ask for just '+sec(wanted.end-wanted.start),'只需再找 '+sec(wanted.end-wanted.start))+'</h4><p>'+esc(request)+'</p>'+
+        '<button class="pill" id="requestCopy">'+ico('save')+L('Save request as text','保存求助文字')+'</button>'+
+        '<p class="muted">'+L('Includes timing only. No names or audio. Nothing is sent.','只含时间信息，不附文件名或录音。不会自动发送。')+'</p>';
+    }else if(g.reason==='conflict'){
+      html+='<h4>'+L('Listen before choosing','先听一听冲突的片段')+'</h4><p>'+L('The edges agree but the middle differs. I left the original intact. Check which version you trust, then uncheck the other copies.','两端吻合，中间内容不同。原段已保留。请试听核对，再取消勾选不可信的副本。')+'</p>'+
+        '<div class="actions">'+g.tests.filter(v=>v.reason==='match').map(v=>'<button class="pill" data-review="'+v.source+'">'+ico('play')+esc(session.clips[result.ids[v.source]].name)+'</button>').join('')+'</div>';
+    }else if(!p){
+      html+='<p>'+L('The original range is unchanged. Check the marked edges and the other copies.','该段未改动。请核对标记的两端和其他备份。')+'</p>';
+    }
     sheet(L('Gap ','缺口 ')+(j+1),html);
+    if(wanted)$('#requestCopy').onclick=()=>download('DarnTape-request.txt','text/plain;charset=utf-8',request);
+    for(const b of all('[data-review]'))b.onclick=()=>{
+      const t=g.tests[Number(b.dataset.review)];
+      preview(result.ids[t.source],(g.start+t.offset)/RATE,(g.end+t.offset)/RATE);
+    };
     $('#hearA').onclick=()=>around(j,0);
     if(p){$('#hearB').onclick=()=>around(j,1);$('#solo').onclick=()=>preview(result.ids[p.source],(g.start+p.offset)/RATE,(g.end+p.offset)/RATE);}
   }
