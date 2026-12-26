@@ -119,7 +119,9 @@
     const ambiguous=tests.some(t=>t.reason==='ambiguous');
     const best=good[0];
     let reason=g.left===undefined||g.right===undefined?'no-context':ambiguous?'ambiguous':'missing';
-    if (best) {
+    // A second copy with multiple plausible and conflicting interiors
+    // still needs human review even if another file has just one alignment.
+    if (best && !ambiguous) {
       reason='mended';
       for(const other of good.slice(1)) {
         const a=clips[best.source], b=clips[other.source];

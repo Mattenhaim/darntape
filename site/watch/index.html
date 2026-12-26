@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163d35">
+<meta name="description" content="Watch a personal agent recover seven missing seconds from a fictional Christmas voicemail, one source at a time.">
+<meta property="og:title" content="DarnTape · The sweater that talks">
+<meta property="og:image" content="https://mattenhaim.github.io/darntape/watch/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>DarnTape · The sweater that talks</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#123b33;color:var(--paper)}
+body:before{opacity:.28}
+main{max-width:1010px;width:min(90%,calc(130vh - 220px));margin:0 auto 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px dashed #e9d0a276}
+header .brand img{background:var(--paper);border-radius:12px}
+header #language{margin-left:auto}
+header a.pill{background:var(--paper);color:var(--ink);text-decoration:none;padding:10px 19px}
+h1{font:620 clamp(34px,4.2vw,58px)/1.1 var(--title);letter-spacing:-.04em;margin:26px 0 20px}
+h1 em{color:#ffba5d;font-weight:500}
+video{width:100%;display:block;aspect-ratio:16/9;background:#163d35;border-radius:14px;box-shadow:0 6px 0 #082821;outline:1px solid #fff5cf55}
+ol{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:28px 0;list-style:none}
+li button{width:100%;flex-direction:column;align-items:start;text-align:left;padding-top:10px;gap:4px;font-size:15px;color:#fff7e7;border-top:2px solid #668177}
+li button b{color:#fdb75a;font:600 13px/1.2 var(--mono)}
+li button[aria-current=true],li button:hover{border-top-color:#ffb442;color:#ffc472}
+main p,summary{color:#d7e2d7;font-size:15px;line-height:1.6}
+summary{cursor:pointer;font-weight:650;color:#ffca83;margin:16px 0 8px}
+main p a{text-underline-offset:4px}
+[lang=zh-CN] h1{font-size:clamp(28px,4vw,46px)}
+[lang=zh-CN] h1 span,[lang=zh-CN] h1 em{display:inline}
+@media(max-width:700px),(max-height:500px){main{width:91%}header{gap:8px}header .brand{font-size:23px}header .brand img{width:34px}header a.pill{font-size:12px;padding:9px 11px;min-height:0}ol{grid-template-columns:1fr 1fr;gap:16px 12px;margin:22px 0}li button{font-size:14px}h1{margin:22px 0 18px}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+   <a class="brand home" href="../"><img src="../logo.svg" alt="">DarnTape</a>
+   <button id="language" lang="zh-CN">中文</button>
+   <a class="pill home" href="../" data-zh="亲手试试 ↗">Try the repair ↗</a>
+ </header>
+ <h1><span data-zh="一件">The sweater</span> <em data-zh="会说话的毛衣">that talks.</em></h1>
+ <video id="video" controls playsinline preload="metadata" poster="cover.jpg" aria-label="DarnTape resolution demo">
+   <source src="darntape.mp4" type="video/mp4">
+   <track kind="subtitles" src="zh.vtt" srclang="zh-CN" label="中文">
+   <track kind="captions" src="en.vtt" srclang="en" label="English">
+   <a href="darntape.mp4">MP4</a>
+ </video>
+ <ol>
+   <li><button data-t="0" aria-current="true"><b>0:00</b><span data-zh="听一听缺口">Hear the damage</span></button></li>
+   <li><button data-t="6.5"><b>0:06</b><span data-zh="拿掉旧手机">Remove the old phone</span></button></li>
+   <li><button data-t="14.5"><b>0:14</b><span data-zh="追溯笑声">Trace the laugh</span></button></li>
+   <li><button data-t="30.58"><b>0:30</b><span data-zh="点亮毛衣">Light up the sweater</span></button></li>
+ </ol>
+ <p><span data-zh="留言为虚构的合成语音。每一处修补都来自相同录音的备份。">The fictional voicemail is synthetic. Every repair uses audio from an overlapping copy.</span>
+ <a href="darntape.mp4" download="DarnTape-demo.mp4" data-zh="下载演示">Save MP4</a> · <a href="https://github.com/Mattenhaim/darntape" rel="noreferrer" data-zh="源代码">Source code</a></p>
+ <details>
+  <summary data-zh="文字版和演示说明">Transcript and visual description</summary>
+  <p data-zh="一条 20 秒的留言里有三段静音。取消勾选旧手机时，两个副本能找回 4.9 秒，剩下 2.1 秒继续留空。加入旧手机后，三处缺口都有了出处。第二处的笑声来自邮箱备份。波形织进毛衣，三个灯泡依次亮起。">A twenty-second message has three dropouts. With the phone unchecked, two copies recover 4.9 seconds and 2.1 stay silent. Adding the phone fills the last gap. The second patch, including the laugh, comes from the inbox copy. The waveform becomes a sweater with three lights.</p>
+  <p data-zh="“嗨，宝贝，是妈妈。圣诞派对我穿了你给我织的那件滑稽毛衣。你爸笑得连咖啡都洒了。（笑）结果刚才他从单位打来电话。他也想要一件。还要带小灯的。爱你。”">“Hey, honey. It’s Mom. I wore that ridiculous sweater you knitted me to the Christmas party. Your dad laughed so hard he spilled his coffee. [Laughs] Well, he just called me from work. He wants one too. With the little lights. Love you.”</p>
+ </details>
+</main>
+<script>
+const v=document.querySelector('#video'),steps=[...document.querySelectorAll('[data-t]')],selector=document.querySelector('#language');
+const copy=[...document.querySelectorAll('[data-zh]')].map(node=>[node,node.textContent]);
+function language(){
+ const zh=location.hash==='#zh';
+ document.documentElement.lang=zh?'zh-CN':'en';
+ selector.textContent=zh?'EN':'中文';selector.lang=zh?'en':'zh-CN';
+ for(const [n,en] of copy)n.textContent=zh?n.dataset.zh:en;
+ for(const a of document.querySelectorAll('.home'))a.href=zh?'../#zh':'../';
+ for(const t of v.textTracks)t.mode=zh&&t.language==='zh-CN'?'showing':'disabled';
+ v.setAttribute('aria-label',zh?'语音修复演示':'Voice note recovery demo');
+}
+selector.onclick=()=>{location.hash=location.hash==='#zh'?'en':'zh'};
+window.onhashchange=language;
+language();
+for(const a of steps)a.onclick=()=>{v.currentTime=Number(a.dataset.t);v.play().catch(()=>{})};
+v.ontimeupdate=()=>{const now=steps.filter(b=>+b.dataset.t<=v.currentTime).at(-1);for(const b of steps)b.setAttribute('aria-current',String(b===now))};
+</script>
+</body>
+</html>

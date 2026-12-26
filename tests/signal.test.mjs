@@ -81,4 +81,10 @@ test('mono agreement alone cannot disambiguate two versions of one backup',()=>{
   const other=lap.slice();other.reverse();other.set(lap.subarray(0,36000),0);other.set(lap.subarray(70000),70000);
   const b=new Int16Array(lap.length*2);b.set(lap);b.set(other,lap.length);
   assert.equal(Darn.run(mom,[b]).gaps[0].reason,'ambiguous');
+  for(const clips of [[b,lap],[lap,b]]){
+    const r=Darn.run(mom,clips);
+    assert.equal(r.gaps[0].reason,'ambiguous');
+    assert.equal(r.recovered,0);
+    assert.deepEqual(r.output,mom);
+  }
 });
