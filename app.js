@@ -51,7 +51,7 @@
   const title=()=>session.isDemo?L('Mom’s Christmas message','妈妈的圣诞留言'):session.primary.name;
   async function load(path){
     if(embedded)return Uint8Array.from(atob(embedded[path]),x=>x.charCodeAt(0));
-    const r=await fetch(path);if(!r.ok)throw Error('Cannot load '+path);return new Uint8Array(await r.arrayBuffer());
+    const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('Cannot load '+path);return new Uint8Array(await r.arrayBuffer());
   }
   async function fixture(){
     const digests=JSON.parse(new TextDecoder().decode(await load('tapes/digests.json')));
