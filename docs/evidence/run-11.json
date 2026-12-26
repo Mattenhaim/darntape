@@ -1,0 +1,191 @@
+{
+  "format": "darntape/1",
+  "sampleRate": 16000,
+  "layout": "mono PCM16, [start,end)",
+  "via": "custom_api",
+  "inputs": [
+    {
+      "name": "mom.wav",
+      "sha256": "16dfd49f373448c4ff0ef7e6301458f39275c5ea1f12a886a17045dce0643a3c",
+      "bytes": 640044,
+      "samples": 320000
+    },
+    {
+      "name": "party.wav",
+      "sha256": "55209a9dda52dcd8f8a3749db231edc676d5cdd66e6f9a2455eceb103145b486",
+      "bytes": 187202,
+      "samples": 93579
+    },
+    {
+      "name": "laptop.wav",
+      "sha256": "793b7d971a9b62f9e43f69070276e84bd6725fb4a1a109bdaaec91ebfcd489f9",
+      "bytes": 244546,
+      "samples": 122251
+    },
+    {
+      "name": "inbox.wav",
+      "sha256": "8b6edef2522a16a3dea2d83624b59c6b93ed7574b4471c9bbb2b3973d3a5ee3d",
+      "bytes": 247914,
+      "samples": 123935
+    }
+  ],
+  "gaps": [
+    {
+      "start": 44801,
+      "end": 80001,
+      "left": 42241,
+      "right": 80961,
+      "tests": [
+        {
+          "source": 0,
+          "reason": "mismatch"
+        },
+        {
+          "source": 1,
+          "reason": "match",
+          "offset": -9757,
+          "gain": 1,
+          "before": 1,
+          "after": 1,
+          "score": 1
+        },
+        {
+          "source": 2,
+          "reason": "mismatch"
+        }
+      ],
+      "reason": "mended",
+      "patch": {
+        "source": 1,
+        "reason": "match",
+        "offset": -9757,
+        "gain": 1,
+        "before": 1,
+        "after": 1,
+        "score": 1
+      }
+    },
+    {
+      "start": 136000,
+      "end": 179200,
+      "left": 129280,
+      "right": 199040,
+      "tests": [
+        {
+          "source": 0,
+          "reason": "mismatch"
+        },
+        {
+          "source": 1,
+          "reason": "mismatch"
+        },
+        {
+          "source": 2,
+          "reason": "match",
+          "offset": -99237,
+          "gain": 1,
+          "before": 1,
+          "after": 1,
+          "score": 1
+        }
+      ],
+      "reason": "mended",
+      "patch": {
+        "source": 2,
+        "reason": "match",
+        "offset": -99237,
+        "gain": 1,
+        "before": 1,
+        "after": 1,
+        "score": 1
+      }
+    },
+    {
+      "start": 224000,
+      "end": 257600,
+      "left": 200000,
+      "right": 259520,
+      "tests": [
+        {
+          "source": 0,
+          "reason": "mismatch"
+        },
+        {
+          "source": 1,
+          "reason": "mismatch"
+        },
+        {
+          "source": 2,
+          "reason": "mismatch"
+        }
+      ],
+      "reason": "missing",
+      "patch": null
+    }
+  ],
+  "missing": 112000,
+  "recovered": 78400,
+  "outputSHA256": "136b649771e1a51845c56ee79cb903ab44bc22cfb9c05dde1a6d00575023354c",
+  "referenceMatch": null,
+  "next": "wait-for-copy",
+  "bytesReserved": 0,
+  "errors": 0,
+  "journal": [
+    {
+      "action": "list",
+      "note": "custom_api",
+      "count": 4
+    },
+    {
+      "action": "cache",
+      "note": "mom.wav",
+      "bytes": 640044,
+      "via": "folder"
+    },
+    {
+      "action": "inspect",
+      "note": "mom.wav",
+      "gaps": 3,
+      "samples": 112000
+    },
+    {
+      "action": "search",
+      "note": "working copies",
+      "open": 3
+    },
+    {
+      "action": "cache",
+      "note": "party.wav",
+      "bytes": 187202,
+      "via": "folder"
+    },
+    {
+      "action": "cache",
+      "note": "laptop.wav",
+      "bytes": 244546,
+      "via": "folder"
+    },
+    {
+      "action": "cache",
+      "note": "inbox.wav",
+      "bytes": 247914,
+      "via": "folder"
+    },
+    {
+      "action": "compare",
+      "note": "working copies",
+      "mended": 2,
+      "open": 1,
+      "conflicts": 0
+    },
+    {
+      "action": "verify",
+      "note": "replayed",
+      "samples": 78400
+    },
+    {
+      "action": "decide",
+      "note": "wait-for-copy"
+    }
+  ]
+}

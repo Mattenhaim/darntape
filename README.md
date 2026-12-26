@@ -21,6 +21,8 @@ The [browser replay](https://mattenhaim.github.io/darntape/) works independently
 
 ## What the agent decides
 
+**Live on Fly.** The production bundle has four WAVs. It omits the phone excerpt. A [Sprites Custom API connector](https://docs.fly.io/sprites/api/connectors/create-a-custom-api-connector) fetches one pinned, synthetic 3.9-second reply from a link-shared GitHub Gist. The agent reads that excerpt when the primary search leaves a gap. The player also requests a preview so you can listen before running a repair. A verified disk cache covers later previews and scans. No GitHub account token is granted to the Sprite.
+
 A deterministic search policy opens working copies in increasing order of cost. A remaining gap can trigger another search in a reserve copy, or an opt-in check of previous Box versions in a private scan. A contradiction prompts a listening comparison. A missing match preserves the gap. The agent checks its output by replaying the edits, writes a receipt and remembers the last recovery count for the next CLI run.
 
 In the demo, three excerpts supply **112,000 samples** at 16 kHz. The complete reference WAV is excluded from the source set. A successful recovery exactly matches its [published SHA-256](site/tapes/digests.json). That is a property of this controlled example. With your recordings, an edit list proves how the output was assembled. Matching edges cannot authenticate the words between them.
@@ -31,6 +33,7 @@ Use Node.js 20 or later. The project has no npm dependencies.
 
 ```sh
 npm test
+node tools/verify.mjs docs/evidence/run-15.json
 node agent/cli.mjs --demo --exclude old-phone.wav
 node agent/cli.mjs --demo
 npm start
@@ -47,9 +50,11 @@ Replace `RUN_ID` with the identifier printed by the CLI. The verifier reads the 
 
 ## Under the hood
 
+The [live deployment audit](docs/evidence/) includes [all 16 combinations](docs/evidence/matrix.json) and two independent replay fixtures. The [first run with all copies](docs/evidence/run-15.json) records a 124,844-byte read via `custom_api`. The [run without the phone](docs/evidence/run-11.json) has 33,600 open samples. The checked-in copies let you reproduce both after the trial ends.
+
 | Area | Where to look |
 | --- | --- |
-| Deployment and connectors | [Run on Sprites](docs/sprite.md) · [Provider adapters](agent/providers.mjs) |
+| Deployment and connectors | [Run on Sprites](docs/sprite.md) · [Custom API](agent/reply.mjs) · [Other adapters](agent/providers.mjs) |
 | Decisions and limits | [Method](docs/method.md) · [Agent](agent/archivist.mjs) · [Matcher](site/mender.js) |
 | Checks | [Edit-list verifier](tools/verify.mjs) · [16-combination deployment test](tools/check-deployment.mjs) |
 | Keepsake | [Knitting and offline card](site/sweater.js) · [Film with captions](site/watch/) |

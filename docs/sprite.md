@@ -29,6 +29,26 @@ fly sprites exec -s "$S" -- bash -lc 'mkdir -p /home/sprite/darntape && cd /home
 
 The deploy archive contains tracked application files only. The short film is hosted separately on GitHub Pages. The organization owns the connector. Neither the app nor the archive needs a provider API key. On a Sprite, discover the actual granted gateway with `sprite-env connectors find SERVICE`. Do not print credentials into logs.
 
+## Live entry · Custom API
+
+The competition demo uses the [official Custom API connector](https://docs.fly.io/sprites/api/connectors/create-a-custom-api-connector) with a link-scoped locator in the URL path. **Use the synthetic fixture only.** An [unlisted gist](https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists) is readable by anyone who gets its URL. It offers no privacy guarantee. The response can also contain public GitHub profile information. DarnTape discards that metadata and checks only a fixed file. There is no broad GitHub OAuth grant.
+
+1. Run `node tools/package-reply.mjs` to write a JSON envelope in `dist`. Publish that single fixture as an unlisted GitHub Gist named `DarnTape-reply.json`. Note its ID and exact 40-character revision from its history.
+2. In Fly's Sprites Connectors, add a **Custom API** connector called `darntape-reply`. Set the base to `https://api.github.com`. In URL path mode, use `/gists/{token}`. The token here is the **unlisted gist ID**. Set the test path to `/REVISION`, replacing REVISION with the exact revision hash. Scope the policy to the demo Sprite label, its name prefix and that single revision path. Leave Allow all off. Test the connection.
+3. Keep the revision in the deployment configuration. The agent discovers the named gateway inside the Sprite. It never needs the GitHub account credential. Treat the URL itself as shareable and the audio as public.
+4. The production app is deployed to a fresh directory using this *smaller* archive. The general test suite above uses all five local files. To demonstrate a genuine fetch, this live directory excludes the phone fixture, any old cache and all tests. The previous full bundle is independent.
+
+```sh
+export REVISION=PUT_THE_40_CHARACTER_GIST_REVISION_HERE
+git archive --format=tar -o live.tar HEAD agent site tools package.json ':!site/watch' ':!site/tapes/old-phone.wav'
+fly sprites file push -s "$S" live.tar /tmp/live.tar
+fly sprites exec -s "$S" -- bash -lc 'mkdir /home/sprite/darntape-live && cd /home/sprite/darntape-live && tar -xf /tmp/live.tar && test ! -e site/tapes/old-phone.wav'
+fly sprites exec -s "$S" -- bash -lc "cd /home/sprite/darntape-live && DARN_REVISION=$REVISION node agent/cli.mjs --demo --via custom_api"
+fly sprites services register "$S" http --port 8080 --cwd /home/sprite/darntape-live --env HOST=0.0.0.0 --env DARN_SOURCE=custom_api --env "DARN_REVISION=$REVISION" --cmd 'node agent/server.mjs'
+```
+
+Use the private health check below and continue with **Audit and stop**. The next two sections describe optional adapters with different permissions. They are not required for this deployment.
+
 ## Box adapter
 
 Use a dedicated account with a new empty folder. The Box grant asks for broad file access. In Fly, restrict it to the intended Sprite by label and name prefix, and allow only the paths needed below. Keep this account separate from any personal or company files.

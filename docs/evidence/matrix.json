@@ -1,0 +1,183 @@
+{
+  "endpoint": "https://darntape-camim.sprites.app",
+  "source": "custom_api",
+  "checkedAt": "2026-12-26T15:44:40.708Z",
+  "runs": [
+    {
+      "mask": 15,
+      "recoveredSamples": 112000,
+      "openSamples": 0,
+      "decision": [
+        "laptop.wav",
+        "inbox.wav",
+        "old-phone.wav"
+      ],
+      "sha256": "78616767ebc03bf850896804bf63441aa614f74fd0bbb32e9e7b9c2e1ad717ca"
+    },
+    {
+      "mask": 11,
+      "recoveredSamples": 78400,
+      "openSamples": 33600,
+      "decision": [
+        "laptop.wav",
+        "inbox.wav",
+        null
+      ],
+      "sha256": "136b649771e1a51845c56ee79cb903ab44bc22cfb9c05dde1a6d00575023354c"
+    },
+    {
+      "mask": 8,
+      "recoveredSamples": 0,
+      "openSamples": 112000,
+      "decision": [
+        null,
+        null,
+        null
+      ],
+      "sha256": "16dfd49f373448c4ff0ef7e6301458f39275c5ea1f12a886a17045dce0643a3c"
+    },
+    {
+      "mask": 0,
+      "recoveredSamples": 0,
+      "openSamples": 112000,
+      "decision": [
+        null,
+        null,
+        null
+      ],
+      "sha256": "16dfd49f373448c4ff0ef7e6301458f39275c5ea1f12a886a17045dce0643a3c"
+    },
+    {
+      "mask": 1,
+      "recoveredSamples": 35200,
+      "openSamples": 76800,
+      "decision": [
+        "laptop.wav",
+        null,
+        null
+      ],
+      "sha256": "22bfe6c6395f13270cb563725eaf5e9aa1f6e7f8649229125fbb3febcc0c69a1"
+    },
+    {
+      "mask": 2,
+      "recoveredSamples": 43200,
+      "openSamples": 68800,
+      "decision": [
+        null,
+        "inbox.wav",
+        null
+      ],
+      "sha256": "c0f44e56616ea311b26fc9598a65c49a72577e201c24d0b0b6ec3bea6e433a9a"
+    },
+    {
+      "mask": 3,
+      "recoveredSamples": 78400,
+      "openSamples": 33600,
+      "decision": [
+        "laptop.wav",
+        "inbox.wav",
+        null
+      ],
+      "sha256": "136b649771e1a51845c56ee79cb903ab44bc22cfb9c05dde1a6d00575023354c"
+    },
+    {
+      "mask": 4,
+      "recoveredSamples": 33600,
+      "openSamples": 78400,
+      "decision": [
+        null,
+        null,
+        "old-phone.wav"
+      ],
+      "sha256": "e174cde00963701661e3dcb4a96595cf8fff66e16a4ee5e5cc3ad8770af24a7b"
+    },
+    {
+      "mask": 5,
+      "recoveredSamples": 68800,
+      "openSamples": 43200,
+      "decision": [
+        "laptop.wav",
+        null,
+        "old-phone.wav"
+      ],
+      "sha256": "e76d55f12105cc007815e6419ebe2b8a4ec1252278f8a28c647bff56f183d419"
+    },
+    {
+      "mask": 6,
+      "recoveredSamples": 76800,
+      "openSamples": 35200,
+      "decision": [
+        null,
+        "inbox.wav",
+        "old-phone.wav"
+      ],
+      "sha256": "f58d783879e0ced222acc90525ee2323085f07ec7637d8025f1739f8c83c41d6"
+    },
+    {
+      "mask": 7,
+      "recoveredSamples": 112000,
+      "openSamples": 0,
+      "decision": [
+        "laptop.wav",
+        "inbox.wav",
+        "old-phone.wav"
+      ],
+      "sha256": "78616767ebc03bf850896804bf63441aa614f74fd0bbb32e9e7b9c2e1ad717ca"
+    },
+    {
+      "mask": 9,
+      "recoveredSamples": 35200,
+      "openSamples": 76800,
+      "decision": [
+        "laptop.wav",
+        null,
+        null
+      ],
+      "sha256": "22bfe6c6395f13270cb563725eaf5e9aa1f6e7f8649229125fbb3febcc0c69a1"
+    },
+    {
+      "mask": 10,
+      "recoveredSamples": 43200,
+      "openSamples": 68800,
+      "decision": [
+        null,
+        "inbox.wav",
+        null
+      ],
+      "sha256": "c0f44e56616ea311b26fc9598a65c49a72577e201c24d0b0b6ec3bea6e433a9a"
+    },
+    {
+      "mask": 12,
+      "recoveredSamples": 33600,
+      "openSamples": 78400,
+      "decision": [
+        null,
+        null,
+        "old-phone.wav"
+      ],
+      "sha256": "e174cde00963701661e3dcb4a96595cf8fff66e16a4ee5e5cc3ad8770af24a7b"
+    },
+    {
+      "mask": 13,
+      "recoveredSamples": 68800,
+      "openSamples": 43200,
+      "decision": [
+        "laptop.wav",
+        null,
+        "old-phone.wav"
+      ],
+      "sha256": "e76d55f12105cc007815e6419ebe2b8a4ec1252278f8a28c647bff56f183d419"
+    },
+    {
+      "mask": 14,
+      "recoveredSamples": 76800,
+      "openSamples": 35200,
+      "decision": [
+        null,
+        "inbox.wav",
+        "old-phone.wav"
+      ],
+      "sha256": "f58d783879e0ced222acc90525ee2323085f07ec7637d8025f1739f8c83c41d6"
+    }
+  ]
+}
