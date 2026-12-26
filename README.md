@@ -1,4 +1,24 @@
-# DarnTape
+# DarnTape · One last line
+
+**A personal audio archivist on Fly Sprites, tested with the official Box connector.**
+
+Mom left a Christmas voicemail with a laugh and a punchline. Seven seconds disappeared. DarnTape found her laugh in an inbox backup, rejected a party recording and figured out just how little of the old phone recording it still needed.
+
+**[Hear the difference in 10 seconds](https://github.com/Mattenhaim/darntape/raw/refs/heads/box-proof/docs/box/before-after.wav)** · [Watch the 28-second film](https://github.com/Mattenhaim/darntape/raw/refs/heads/box-proof/docs/box/DarnTape-Box.mp4) · [Download the offline player · EN / 中文](https://github.com/Mattenhaim/darntape/raw/refs/heads/box-proof/docs/box/DarnTape-Box.zip)
+
+[![Two waveforms from the same private Box folder. Four files recover 4.9 seconds. One last read recovers the remaining 2.1 seconds.](docs/box/recovery.png)](docs/box/)
+
+**Try it offline.** Unzip the [player](https://github.com/Mattenhaim/darntape/raw/refs/heads/box-proof/docs/box/DarnTape-Box.zip), open `DarnTape-Box.html` and choose **Hear both versions**. Then try **Check all 16**. No account or live Sprite needed.
+
+**What ran on Fly.** The private Sprite started with [nine files and zero WAVs](docs/box/bundle.json). It listed one private Box folder, read four synthetic recordings and left the last gap silent. Only then did it fetch a 3.9-second file from Box. The extra audio covered a 2.1-second gap with enough context to check both edges. All 112,000 missing samples came from copies of the same take.
+
+**Verify it.** Run `node tools/verify-box.mjs` in this branch with Node.js 20+. It checks the [upload](docs/box/box-run.tar.gz), replays the [two edit lists](docs/box/snapshot.json) and compares every backup choice against both saved cloud runs. [Read the method and limits](docs/box/) · [Inspect the agent](agent/box-recovery.mjs) · [Review the Box adapter](agent/providers.mjs).
+
+This branch documents an additional run of the same Hack-mas project. The [submitted version](https://github.com/Mattenhaim/darntape/tree/main) uses Custom API. Its [interactive demo](https://mattenhaim.github.io/darntape/) continues to use the original evidence. The Box player replays the separate run locally. The temporary Box grant was withdrawn after testing.
+
+---
+
+## Original DarnTape demo
 
 **Can you bring back Mom’s laugh without cloning her voice?**
 

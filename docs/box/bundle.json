@@ -1,0 +1,51 @@
+{
+  "archiveSHA256": "5d5434e5fd28a6b26e5390de6c03b710c5322a98f1c99b5caeb78b92168f39e6",
+  "bundledWavs": 0,
+  "files": [
+    {
+      "bytes": 6869,
+      "path": "agent/archivist.mjs",
+      "sha256": "8df212ed37fc12c97dc1e1f17d8617a5ca7472caad65bbfcdadc8c15b1e6f328"
+    },
+    {
+      "bytes": 4460,
+      "path": "agent/box-recovery.mjs",
+      "sha256": "0712da6b2306b0363d371c6235267e761ec532cc38673e862de487edbb7b07b8"
+    },
+    {
+      "bytes": 6537,
+      "path": "agent/providers.mjs",
+      "sha256": "e5893108b3660c16b40b4fb2f403c9f60e4e7db6e82ef670426919980f271e12"
+    },
+    {
+      "bytes": 3171,
+      "path": "agent/reply.mjs",
+      "sha256": "22dda1c2dffc9c3e4611389b9502320b3a23b829ac9d75d121a5f3aa5523bb36"
+    },
+    {
+      "bytes": 485,
+      "path": "package.json",
+      "sha256": "2016dc3f5ceae03e729e13788c49ae704b50bcbb3a2451ea614b2b2f86ce66c5"
+    },
+    {
+      "bytes": 7849,
+      "path": "site/mender.js",
+      "sha256": "ca502d5d0677403aa53ae01ca7fc31df5eb7506dbb9ecf5739aa7d28ec92df6e"
+    },
+    {
+      "bytes": 531,
+      "path": "site/tapes/digests.json",
+      "sha256": "68d9fa07436adc2b7ee86c24bca6d7417f31739bd9ae664086eb740fad59b022"
+    },
+    {
+      "bytes": 3985,
+      "path": "site/wav.js",
+      "sha256": "fb78f0458c5f93498a44be4bbf21ef767bee0be8dd7b24b09bfcd4fc14c2fe9d"
+    },
+    {
+      "bytes": 1596,
+      "path": "tools/box-run.mjs",
+      "sha256": "43ddaa71274dd852e123cc8224221360eeeaa2bcd314e5d6864a2341160508d0"
+    }
+  ]
+}

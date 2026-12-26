@@ -1,0 +1,31 @@
+DarnTape  ·  One last line
+Fly.io Hack-mas 2026  /  Box connector
+
+Unzip the files. Open DarnTape-Box.html in a recent desktop browser and choose
+“Hear both versions”. You’ll hear the same five seconds twice. The second
+time, listen for what Dad wanted. Choose “Check all 16” to recompute every
+backup selection. The phone clip itself is 3.9 seconds long.
+
+This is an offline replay of a completed Sprite run with a private Box folder.
+No account, setup or network access is needed. The five inputs are synthetic.
+The matcher only copies audio from the same take. The release includes the
+agent's saved record in Box-run.json. The log is self-reported.
+
+For a quick listen, play Before-and-after.wav or watch the captioned 28-second
+DarnTape-Box.mp4. If a file preview blocks scripting, save the HTML and open
+it in a browser after extraction.
+
+Code and independent checks
+https://github.com/Mattenhaim/darntape/tree/box-proof
+
+DarnTape  ·  找回最后一句
+
+先解压，在新版桌面浏览器中打开 DarnTape-Box.html。可在右上角切换中文。
+点击「对比试听」，同一段五秒钟的留言会播放两次。第二次能听到爸爸的请求。
+点「核验全部 16 种」，可在本机重算每一种备份组合。
+
+这里重放的是 Fly Sprite 通过官方 Box 连接器读取五个合成样本的实测结果。
+回放无需账号、联网或安装程序。随后从 Box 读到的旧手机片段长 3.9 秒，
+其中 2.1 秒用于补齐最后一句。Box-run.json 是智能体自行生成的记录。
+
+也可播放 Before-and-after.wav，或观看带中英文字幕的短片 DarnTape-Box.mp4。

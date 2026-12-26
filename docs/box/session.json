@@ -1,0 +1,28 @@
+{
+  "format": "darntape/box-session/1",
+  "source": "sanitized observations by the local test controller",
+  "bundleSHA256": "5d5434e5fd28a6b26e5390de6c03b710c5322a98f1c99b5caeb78b92168f39e6",
+  "snapshotSHA256": "58aa223791046f8b753a39912dfb2f5961068dc221280144e191802eecb3569e",
+  "before": {
+    "at": "2026-12-26T19:37:36+00:00",
+    "allowAll": false,
+    "allowedEndpoints": 6,
+    "onlyTemporary": true,
+    "private": true,
+    "unchangedCustom": true
+  },
+  "revoked": {
+    "at": "2026-12-26T19:37:58+00:00",
+    "count": 0,
+    "originalCustomUnchanged": true
+  },
+  "removed": {
+    "at": "2026-12-26T19:38:43+00:00",
+    "testRemoved": true,
+    "boxRestored": true,
+    "customUnchanged": true,
+    "originalOnly": true,
+    "originalSleeping": true,
+    "originalUntouched": true
+  }
+}
