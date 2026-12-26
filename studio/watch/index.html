@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DarnTape Studio · The one-second reply</title>
+<link rel="icon" href="../../logo.svg">
+<meta name="description" content="A one-second reply connects two broken copies of a Christmas voicemail. Try the repair or give the agent a conflicting copy.">
+<meta property="og:title" content="DarnTape Studio · The one-second reply">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A one-second reply connects two broken copies of a Christmas voicemail. Try the repair or give the agent a conflicting copy.">
+<meta property="og:url" content="https://mattenhaim.github.io/darntape/studio/watch/">
+<meta property="og:image" content="https://mattenhaim.github.io/darntape/studio/poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:DM;src:url(../../fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#143e34;background:radial-gradient(circle at 1px 1px,#90581810 .65px,transparent 1px) 0 0/5px 5px,#faf5e9;font:16px/1.5 DM,system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{width:min(990px,91%);margin-inline:auto}
+header,nav,.brand,.info,.choices,footer{display:flex;align-items:center}
+header{border-bottom:1px dashed #a8b79f;padding:14px 0;gap:18px}
+.brand{font:720 29px/1 Fraunces,Georgia,serif;gap:9px;letter-spacing:-.04em;margin-right:auto}
+a,button{font:inherit;font-weight:670;color:inherit;cursor:pointer;text-decoration:none}
+nav{gap:22px;font-size:15px}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+button,.primary{padding:9px 18px;border:1px solid #96a996;border-radius:60px;font-size:14px;line-height:1.2;background:transparent}
+button:hover{background:#e5eddb}
+h1{font:675 clamp(35px,4.1vw,56px)/1.12 Fraunces,Georgia,SimSun,serif;letter-spacing:-.04em;margin:6px 0 0;text-wrap:balance}
+.info{gap:12px;justify-content:space-between;margin:24px 0 20px}
+.eyebrow{font:700 12px/1.5 Consolas,monospace;letter-spacing:.09em;color:#ad3f2b}
+.primary{background:#b73d26;color:white;box-shadow:0 3px 0 #852318;border:none;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:16px;padding:15px 21px}
+.primary:hover{background:#9e311e}
+.primary:after{content:"→";font-size:1.2em;line-height:1}
+video{background:#103c33;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:65vh;border:1px solid #b7bfa7;border-radius:19px;box-shadow:0 5px 0 #d7d6bf;object-fit:contain}
+.choices{margin-top:17px;gap:18px 26px;flex-wrap:wrap}
+.choices a{font-size:15px;text-decoration:underline;text-decoration-color:#97a993;text-underline-offset:4px}
+.choices a:first-child{color:#ae3b26}
+p{font-size:16px;color:#455e51;margin:16px 0;max-width:78ch}
+footer{margin-top:20px;padding:15px 0 28px;gap:12px;justify-content:space-between;color:#4d6254;font-size:13px;border-top:1px dashed #bfc5ae}
+:focus-visible{outline:3px solid #a63d1d;outline-offset:4px}
+:lang(zh) h1{letter-spacing:-.02em}
+.dt-zh{display:none}html[lang^="zh"] .dt-zh{display:inline}html[lang^="zh"] .dt-en{display:none}
+@media(max-width:700px){
+ header{gap:12px;flex-wrap:wrap}.brand{font-size:24px}.brand img{width:34px;height:34px}
+ nav{order:3;width:100%;justify-content:space-between;font-size:14px}nav a{min-height:32px;display:flex;align-items:center}
+ .info{align-items:start;flex-direction:column;margin:20px 0 16px;gap:14px}.primary{font-size:15px;padding:12px 18px}
+ .choices{gap:9px 16px}.choices a{font-size:14px}
+ .eyebrow{font-size:11px}
+ video{border-radius:13px;max-height:none}
+ p{font-size:15px}
+ footer{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="../../" data-language><img width="40" height="40" src="../../logo.svg" alt="">DarnTape</a>
+ <nav><a href="../../" data-language><span class="dt-en">Original demo</span><span class="dt-zh">原版演示</span></a><a href="../../box/watch/" data-language><span class="dt-en">Box film · 28 s</span><span class="dt-zh">Box 短片 · 28 秒</span></a></nav>
+ <button type="button" id="language" aria-label="切换至中文">中文</button>
+</header>
+<main>
+ <div class="info">
+  <div><div class="eyebrow"><span class="dt-en">STUDIO  /  ON DEVICE   ·   17 SECONDS</span><span class="dt-zh">STUDIO  /  本机运行   ·   17 秒</span></div><h1><span class="dt-en">The one-second reply.</span><span class="dt-zh">一秒钟的回复。</span></h1></div>
+  <a href="../?case=reply" class="primary" data-language><span class="dt-en">Try the repair</span><span class="dt-zh">亲手试试</span></a>
+ </div>
+ <video aria-label="DarnTape Studio · The one-second reply" preload="metadata" width="1280" height="720" playsinline controls poster="../poster.jpg" src="../demo.mp4">
+   <track kind="subtitles" src="../en.vtt" srclang="en" label="English">
+   <track kind="subtitles" src="../zh.vtt" srclang="zh" label="中文">
+   <a href="../demo.mp4">MP4</a>
+ </video>
+ <div class="choices"><a href="../../box/" data-language><span class="dt-en">Replay the Box run</span><span class="dt-zh">重放 Box 实测</span></a><a href="../demo.mp4"><span class="dt-en">Open MP4</span><span class="dt-zh">打开 MP4</span></a><a href="https://github.com/Mattenhaim/darntape/tree/studio"><span class="dt-en">View the code</span><span class="dt-zh">查看源码</span></a></div>
+ <p><span class="dt-en">Two incomplete copies stop 0.4 seconds apart. A one-second reply covers that gap with 0.3 seconds on each side to check the join. Studio runs locally in your browser.</span><span class="dt-zh">两份不完整的录音之间还差 0.4 秒。回复只需一秒，两头各留 0.3 秒核对。Studio 在你的浏览器里完成计算。</span></p>
+</main>
+<footer><span class="dt-en">Synthetic voicemail · No speech generated during repair</span><span class="dt-zh">合成留言 · 修复时不生成语音</span><a href="https://github.com/Mattenhaim/darntape/releases/download/studio-2026/DarnTape-Companion.zip"><span class="dt-en">Get the offline kit</span><span class="dt-zh">下载离线包</span></a></footer>
+<script>
+(()=>{
+ const selector=document.getElementById('language');
+ const movie=document.querySelector('video');
+ const links=[...document.querySelectorAll('a[data-language]')];
+ let zh=location.hash==='#zh'||(location.hash!=='#en'&&/^zh/i.test(navigator.language));
+ function translate(){
+   document.documentElement.lang=zh?'zh-CN':'en';
+   selector.textContent=zh?'EN':'中文';
+   selector.setAttribute('aria-label',zh?'Switch to English':'切换至中文');
+   document.title=zh?'DarnTape Studio · 一秒回复':'DarnTape Studio · The one-second reply';
+   movie.setAttribute('aria-label',document.title);
+   for(const a of links)a.hash=zh?'zh':'en';
+   for(const track of movie.textTracks)track.mode=zh&&track.language==='zh'?'showing':'disabled';
+ }
+ selector.onclick=()=>{zh=!zh;translate();};
+ translate();
+})();
+</script>
+</body>
+</html>
