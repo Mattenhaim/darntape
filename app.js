@@ -3,6 +3,9 @@
   const $=sel=>document.querySelector(sel),all=sel=>Array.from(document.querySelectorAll(sel));
   const {RATE,write,read}=TapeWav;
   const embedded=globalThis.DARN_PACK;
+  const replay=!!embedded?.db;
+  const published=replay&&embedded.web&&/^https?:$/.test(location.protocol);
+  let cachedPage=false,auditing=false,auditCount=0,auditOutcome='';
   const icons={
     play:'<path fill="currentColor" stroke="none" d="M6 4a1.5 1.5 0 0 1 2.3-1.2L21 10.7a1.6 1.6 0 0 1 0 2.6L8.3 21A1.5 1.5 0 0 1 6 19.8Z"/>',
     pause:'<path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/>',
@@ -194,6 +197,7 @@
 
   function runtime(){
     if(!session?.isDemo)return L('Private · on this device','隐私模式 · 本机处理');
+    if(published)return cachedPage?L('Browser · offline ready','浏览器运行 · 可离线重开'):L('Running in your browser','浏览器本机运行');
     if(webFailed)return L('Offline fallback · sample tapes','已切换为离线示例');
     const via=result?.receipt?.via??live?.source;
     if(via==='custom_api')return 'Fly Sprite · Custom API';
@@ -213,8 +217,19 @@
     const demo=session.isDemo;
     const service=result?.receipt?.via??live?.source;
     const connected=['box','github','custom_api'].includes(service)&&!webFailed;
-    $('#sample').textContent=demo?(connected?runtime():L('Demo tape','示例录音')):L('Local tape','本机录音');
-    $('#tour').hidden=!demo||!!embedded;
+    $('#sample').textContent=demo?(connected?runtime():replay?L('Browser demo','本机演示'):L('Demo tape','示例录音')):L('Local tape','本机录音');
+    $('#tour').hidden=!demo||!!embedded&&!published;
+    $('#witness').hidden=!demo||!replay;
+    $('#watchNow').hidden=!published;
+    $('#portable').hidden=!published;
+    $('#film').hidden=published;
+    if(replay&&demo){
+      const checked=result?.comparison;
+      $('#spriteLog span').textContent=checked?.ok?L('Matches saved Fly run','与 Fly 记录一致'):
+        checked?L('Review Fly difference','查看与 Fly 的差异'):L('Fly Sprite run log','Fly 云端实测');
+      $('#spriteLog').classList.toggle('verified',!!checked?.ok);
+      $('#spriteLog').disabled=busy;
+    }
     $('#format').textContent=demo?L('Synthetic voice','合成语音'):L('Private · offline','仅限本机');
     $('.light').classList.toggle('ok',!!result&&!remaining());
     $('#trackname').textContent=title();
@@ -292,8 +307,10 @@
     const onFly=location.hostname==='darntape-camim.sprites.app';
     const backup='https://mattenhaim.github.io/darntape/';
     $('#film').href=backup+'watch/'+(zh?'#zh':'');
+    $('#watchNow').href=$('#film').href;
     $('#alternate').href=(onFly?backup:'https://darntape-camim.sprites.app/')+(zh?'#zh':'');
     if(onFly)$('#alternate').textContent=L('Local replay ↗','本机回放 ↗');
+    if(published)$('#alternate').textContent=L('Trial Sprite ↗','试用期云端 ↗');
     if(session){renderSources();renderSeams();}
   }
   function cancel(){
@@ -313,15 +330,23 @@
     const g=session.gaps[j];
     selectView(version,Math.max(0,g.start/RATE-.65),true,Math.min(session.primary.samples.length/RATE,g.end/RATE+.7));
   }
-  async function localRun(primary,clips,ranges) {
+  async function localRun(primary,clips,ranges,canRunInline) {
     return new Promise((resolve,reject)=>{
       let src='worker.js';
-      if(embedded)src=URL.createObjectURL(new Blob([embedded.worker],{type:'text/javascript'}));
-      const job=new Worker(src);
+      let job;
+      const end=()=>{job?.terminate();if(src.startsWith('blob:'))URL.revokeObjectURL(src);if(worker===job)worker=null;};
+      const fallback=()=>{
+        end();
+        if(!canRunInline)return reject(Error(L('This browser blocks background processing. Try a shorter excerpt or a different browser.','当前浏览器禁用了后台计算。请截取短片段或更换浏览器。')));
+        try {resolve(Darn.run(primary,clips,ranges));} catch(e){reject(e);}
+      };
+      try{
+        if(embedded)src=URL.createObjectURL(new Blob([embedded.worker],{type:'text/javascript'}));
+        job=new Worker(src);
+      }catch{return fallback();}
       worker=job;
-      const end=()=>{job.terminate();if(embedded)URL.revokeObjectURL(src);if(worker===job)worker=null;};
       job.onmessage=e=>{end();e.data.error?reject(Error(e.data.error)):resolve(e.data);};
-      job.onerror=()=>{end();reject(Error('Unable to start the audio worker.'));};
+      job.onerror=e=>{e.preventDefault();fallback();};
       job.postMessage({primary,clips,ranges});
     });
   }
@@ -343,14 +368,17 @@
         return {output,ids:order.map(c=>session.clips.indexOf(c)),receipt:r,gaps:r.gaps,missing:r.missing,recovered:r.recovered,scannedAt};
       } catch {webFailed=true;}
     }
-    const r=await localRun(main.samples,clips.map(c=>c.samples),ranges);
+    // If workers are disabled, keep synchronous work to short voice notes.
+    const small=main.samples.length<=RATE*30&&clips.reduce((n,c)=>n+c.samples.length,0)<=RATE*120;
+    const r=await localRun(main.samples,clips.map(c=>c.samples),ranges,session.isDemo||small);
     const digest=await hash(write(r.output));
     const referenceMatch=session.isDemo&&digest&&r.missing===r.recovered?session.digests.heldOut===digest:null;
     if(referenceMatch===false)throw Error('The held-out hash did not match.');
     const inputs=[main,...clips].map(({name,sha256,bytes,samples})=>({name,sha256,bytes,samples:samples.length}));
     const receipt={format:'darntape/1',via:'browser',sampleRate:RATE,layout:'mono PCM16, [start,end)',inputs,
       gaps:r.gaps,missing:r.missing,recovered:r.recovered,outputSHA256:digest,referenceMatch};
-    return {...r,receipt,ids};
+    const comparison=replay&&session.isDemo&&main===master?.primary?TapeWitness.compare(embedded.db,master.digests,receipt):null;
+    return {...r,receipt,ids,comparison};
   }
   async function mend(play=false){
     if(busy||!session?.gaps.length||!selected.size)return;
@@ -391,6 +419,65 @@
     $('#detail').innerHTML=html;
     if(!$('#sheet').open)$('#sheet').showModal();
     $('#sheet').scrollTop=0;
+  }
+  function auditLabel(){
+    const button=$('#runChecks');
+    if(!button)return;
+    button.disabled=auditing;
+    button.textContent=auditing?L('Checking ','核对中 ')+auditCount+' / 16':
+      auditOutcome==='ok'?L('16 / 16 matched · Run again','16 / 16 一致 · 再次核对'):
+      L('Check all 16 combinations','核对全部 16 种组合');
+    $('#auditStatus').textContent=auditing?L('Recomputing each WAV on this device…','正在本机重新生成每一份 WAV…'):
+      auditOutcome==='ok'?L('Both edit lists replayed. All 16 repairs match the saved Fly results.','已重放两份编辑记录。全部 16 种组合都与 Fly 实测结果一致。'):
+      auditOutcome==='error'?L('Verification incomplete. Use the verifier in the source archive.','核对未通过。可使用源代码里的独立验证器检查。'):
+      L('Uses only the five synthetic tapes on this device.','只使用本机内置的五份合成录音。');
+  }
+  async function auditAll(){
+    if(auditing||!replay||!session?.isDemo||!master)return;
+    auditing=true;auditCount=0;auditLabel();
+    try{
+      await TapeWitness.sweep({primary:master.primary,clips:master.clips,manifest:master.digests,
+        db:embedded.db,receipts:embedded.receipts},n=>{auditCount=n;auditLabel();});
+      auditOutcome='ok';
+    }catch{auditOutcome='error';}
+    finally{auditing=false;auditLabel();}
+  }
+  function flySheet(){
+    if(!replay||!session?.isDemo)return;
+    const found=result?.comparison;
+    const full=embedded.receipts[15],partial=embedded.receipts[11];
+    const day=embedded.db.checkedAt.slice(0,10);
+    const intro=L('Your browser computes each repair from the backup tapes. Compare it with our saved Fly Sprite runs from '+day+'. No live connection is needed.',
+      '浏览器会用备份录音重新计算。这里用 '+day+' 留存的 Fly Sprite 运行记录核对结果，无需实时连接云端。');
+    let html='<p>'+intro+'</p>';
+    if(found?.run){
+      html+='<div class="verdict '+(found.ok?'same':'diff')+'">'+ico(found.ok?'good':'warn')+
+        '<strong>'+L(found.ok?'This repair matches the Sprite':'This result differs',found.ok?'本次修复与云端记录一致':'本次结果与记录有差异')+'</strong></div>';
+      const grid=(k,a,b)=>'<tr><th scope="row">'+k+'</th><td>'+a+'</td><td>'+b+'</td></tr>';
+      const brief=s=>esc(s.slice(0,8))+'…';
+      const local=result.receipt;
+      const lookup=found.run;
+      html+='<table class="pair"><thead><tr><th>'+L('Measure','核对项')+'</th><th>'+L('Browser','浏览器')+'</th><th>'+L('Saved Sprite','云端记录')+'</th></tr></thead><tbody>'+
+        grid(L('Restored','已修复'),sec(local.recovered),sec(lookup.recoveredSamples))+
+        grid(L('Still open','保留静音'),sec(local.missing-local.recovered),sec(lookup.openSamples))+
+        grid('SHA-256',brief(local.outputSHA256),brief(lookup.sha256))+'</tbody></table>'+
+        '<p class="muted">'+L('Compared all 64 hash digits, the sample counts and the source of each patch.','已逐一比对 64 位校验值、采样点数量与各段来源。')+'</p>';
+    }else if(result)html+='<p>'+L('Could not check this repair in the current browser.','当前浏览器未能核验这次修复。')+'</p>';
+    html+='<h4>'+L('Where the last line came from','最后一句从哪里来')+'</h4>'+
+      '<p>'+L('Without Old phone the agent restored '+sec(partial.recovered)+'. The Sprite fetched a 3.9s reply through the Custom API connector. That supplied the missing 2.1s and enough sound on both sides to check it.',
+        '去掉旧手机，助手只找回 '+sec(partial.recovered)+'。Sprite 通过 Custom API 连接器取回 3.9 秒语音，覆盖缺失的 2.1 秒和两端的比对片段。')+'</p>'+
+      '<div class="actions"><button class="pill evergreen" id="runChecks"></button></div><p role="status" id="auditStatus" class="muted"></p>'+
+      '<details class="receipts"><summary>'+L('Inspect the saved evidence','查看云端原始记录')+'</summary>'+
+      '<p class="muted">'+L('The logs come from the application. They are not signed by Fly.io. The full repair returned '+full.recovered.toLocaleString('en-US')+' samples.','记录来自应用自身，未经 Fly.io 签名。完整修复补回了 '+full.recovered.toLocaleString('en-US')+' 个采样点。')+'</p>'+
+      '<code>'+esc(full.outputSHA256)+'</code><div class="actions">'+
+      [[11,L('No phone','无旧手机')],[15,L('All copies','完整修复')],[0,L('16 results','全部结果')]].map(([id,title])=>
+        '<button class="pill" data-saved="'+id+'">'+ico('save')+title+'</button>').join('')+'</div></details>';
+    sheet(L('Compare with Fly Sprite','比对 Fly 实测'),html);
+    $('#runChecks').onclick=auditAll;auditLabel();
+    for(const button of all('[data-saved]'))button.onclick=()=>{
+      const id=Number(button.dataset.saved);
+      download(id?'run-'+id+'.json':'matrix.json','application/json',JSON.stringify(id?embedded.receipts[id]:embedded.db,null,2)+'\n');
+    };
   }
   function how(){
     sheet(L('How DarnTape works','修复原理'),
@@ -483,9 +570,11 @@
       if(r.outputSHA256)data+='<code>'+esc(r.outputSHA256)+'</code>';
       data+='<button class="pill" id="getProof">'+ico('save')+L('Save receipt','保存记录')+'</button>';
     }
+    if(replay&&session.isDemo)data+='<p><button class="pill" id="openFlight">'+ico('chip')+L('Compare with Fly Sprite','比对 Fly 实测')+'</button></p>';
     data+='<p><button class="link" id="openHow">'+L('How it works','修复原理')+ico('chev')+'</button></p>';
     sheet(L('Repair log','修复记录'),data);
     $('#openHow').onclick=how;
+    if($('#openFlight'))$('#openFlight').onclick=flySheet;
     if($('#getProof'))$('#getProof').onclick=saveProof;
   }
   function download(name,type,data) {
@@ -546,6 +635,7 @@
     };
   }
   $('#about').onclick=how;
+  $('#spriteLog').onclick=flySheet;
   $('#engine').onclick=how;
   $('#myFiles').onclick=fileSheet;
   $('#language').onclick=()=>{zh=!zh;language();};
@@ -600,6 +690,16 @@
   });
   all('i[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
   language();
+  if(published&&'serviceWorker' in navigator){
+    // Cache only the public demo with its synthetic data. The worker is
+    // never installed by the Sprite, a local server or the offline file.
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      .then(()=>navigator.serviceWorker.ready).then(async registration=>{
+        const url=new URL('index.html',registration.scope).href;
+        cachedPage=!!(await caches.match(url));
+        if(cachedPage&&session?.isDemo)$('#mode').textContent=runtime();
+      }).catch(()=>{ /* Private windows may disable persistent storage. */ });
+  }
   new ResizeObserver(()=>paint()).observe($('#scrub'));
   if(!embedded && /^https?:$/.test(location.protocol)&&!location.hostname.endsWith('github.io')){
     fetch('api/health',{signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).then(x=>{
@@ -609,9 +709,9 @@
   fixture().then(data=>{master=data;if(!session)openSession(data);}).catch(e=>{
     $('#summary').textContent=L('The demo source is unavailable. ','示例数据暂时不可用。');
     const link=document.createElement('a');
-    link.href='https://mattenhaim.github.io/darntape/'+(zh?'#zh':'');
+    link.href=published?'https://github.com/Mattenhaim/darntape/releases/download/v1.1.0/DarnTape-offline.zip':'https://mattenhaim.github.io/darntape/'+(zh?'#zh':'');
     link.rel='noreferrer';
-    link.textContent=L('Open browser replay','打开备用演示');
+    link.textContent=published?L('Download offline kit','下载离线包'):L('Open browser replay','打开备用演示');
     $('#summary').append(link);
     console.error(e.message);
   });
